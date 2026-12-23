@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Ukraine Export Navigator: усі товари</title>
+<meta name="claude:search" content="Ukraine Export Navigator, all products: an export market selection tool in Ukrainian. Search 972 four-digit HS product groups exported from Ukraine by name or code, see export bans, licences, duties and minimum prices with sources, then rank up to 220 markets by demand, tariff, VAT, EU quota, delivery cost and margin. White page with deep teal input panel, bar charts and a full product status table. Also: UKTZED export status, landed cost calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--mut:light-dark(#565d63,#a3afb1);--line:light-dark(#dcdfe1,#2a3538);--teal:light-dark(#0b5d63,#4db3ba);--field:light-dark(#0b5d63,#0a3a3f);--soft:light-dark(#e3efef,#15282b);--acc:light-dark(#c2410c,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:22px}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}small,.mut{color:var(--mut);font-size:14px}
+.band{padding:clamp(24px,3.5vw,48px) max(16px,calc((100vw - 1240px)/2))}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+form{background:var(--field);color:#fff;padding:24px max(20px,2vw) 28px max(16px,calc((100vw - 1240px)/2))}
+.top{grid-template-columns:minmax(0,calc(340px + max(0px,(100vw - 1240px)/2))) minmax(0,1fr)}
+form p{font-size:14px;margin:6px 0 18px;color:#d5e6e6}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+input,select{width:100%;height:44px;margin-top:4px;padding:0 12px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
+button{min-height:44px;padding:0 16px;font:500 15px Inter,sans-serif;border:1px solid var(--teal);border-radius:4px;background:none;color:var(--teal);cursor:pointer}
+form button{border-color:#fff8;color:#fff;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{padding:28px max(16px,calc((100vw - 1240px)/2)) 28px clamp(16px,3vw,40px)}
+.res>p{margin:10px 0 18px}
+#rank{list-style:none;margin:0;padding:0}
+#rank button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.2em 6.2em;gap:12px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--ink);text-align:left;padding:0 6px;font-weight:400}
+#rank button[aria-pressed=true]{background:var(--soft);font-weight:600}
+.bar{height:12px;display:block}.bar i{display:block;height:100%;background:var(--teal);border-radius:0 4px 4px 0;min-width:2px}
+#rank b{text-align:right}#rank span:last-child{text-align:right;font-size:14px}
+.neg{color:var(--acc)}.g ul{margin:0;padding-left:18px}.g li{margin-bottom:8px}.flt{max-width:520px}.warn{border:1px solid var(--acc);border-radius:4px;padding:10px 14px;margin-top:20px}
+.det{background:var(--soft)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:24px 0 0}
+.kpi div{border-top:2px solid var(--teal);padding-top:8px;font-size:14px;color:var(--mut)}
+.kpi b{display:block;font:600 clamp(24px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);margin-bottom:4px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 48px}
+svg{display:block;width:100%;height:260px;overflow:visible}svg text{font:13px Inter,sans-serif;fill:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.row b{text-align:right;font-weight:600}.row .ua i{background:var(--acc)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:4px;font-size:14px;display:none;z-index:9}
+.rep{border-left:0;max-width:78ch}.rep h3{margin-top:22px}.rep li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}a{color:var(--teal)}
+@media(max-width:860px){.top,.g{grid-template-columns:minmax(0,1fr)}form{padding-inline:16px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#rank button{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 1.8em 5.4em;gap:8px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em}}
+#pl{list-style:none;margin:4px 0 0;padding:0;max-height:320px;overflow:auto;background:var(--bg);border-radius:4px}#pl button{border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);text-align:left;font-weight:400;font-size:14px;padding:8px 12px;line-height:1.35}
+#pl p{margin:0;padding:10px 12px;color:var(--mut)}
+.st{display:inline-block;padding:2px 8px;border:1px solid currentColor;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap}.st.ban,.st.no{color:var(--acc)}.st.ok,.st.part,.st.res{color:var(--teal)}.st.nv{color:var(--mut)}
+#rank small{display:block;font-size:13px;font-weight:400}#rank button{padding-block:6px}
+.src{font-size:13px;color:var(--mut)}#all td:nth-child(2),#all th:nth-child(2){text-align:left}#all td button{border:0;padding:0;text-align:left;font-weight:400;line-height:1.3}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;max-width:820px}@media(max-width:620px){.fl{grid-template-columns:minmax(0,1fr)}#all th:nth-child(3),#all td:nth-child(3){display:none}#all .st{white-space:normal;text-align:left}#all th,#all td{padding-inline:4px}}
+[hidden]{display:none!important}</style></head><body>
+<div class="top">
+<form id="f" autocomplete="off">
+<h1>Ukraine Export Navigator</h1>
+<p>На який ринок виходити саме вашому підприємству. Значення нижче є прикладом, замініть їх своїми.</p>
+<label>Товар: назва або код УКТЗЕД<input id="pq" type="search" placeholder="Наприклад, мед або 0409"></label><ul id="pl" hidden></ul><p id="pcur"></p>
+<div class="two">
+<label>Собівартість, $/кг<input id="cost" type="number" min="0.0001" step="any" inputmode="decimal"></label>
+<label>Потужність на експорт, т/рік<input id="cap" type="number" min="0.001" step="any" inputmode="decimal"></label>
+<label>Бюджет виходу, $<input id="bud" type="number" min="0" step="1000" inputmode="numeric"></label>
+<label>З них разові витрати, $<input id="fix" type="number" min="0" step="1000" inputmode="numeric"></label>
+<label>Ваша ціна, % від орієнтира<input id="pos" type="number" min="30" max="250" step="5" inputmode="numeric"></label>
+<label>Обіг коштів, днів<input id="days" type="number" min="7" max="365" step="1" inputmode="numeric"></label>
+</div>
+<label>Вантаж у фурі чи контейнері, т<input id="load" type="number" min="0.05" max="30" step="any" inputmode="decimal"></label>
+<label>Орієнтир ціни<select id="base"><option value="ua">Українські поставки на цей ринок</option><option value="avg">Середня імпортна ціна</option></select></label>
+<div class="two"><label>Сценарій витрат<select id="sc"><option value="base">Базовий</option><option value="min">Мінімальні витрати</option><option value="max">Максимальні витрати</option></select></label>
+<label>Хто розмитнює<select id="inc"><option value="DAP">Покупець (DAP/CIF)</option><option value="DDP">Ви (DDP)</option></select></label></div>
+<label>Що для вас важливіше<select id="goal"><option value="bal">Баланс</option><option value="prof">Рентабельність</option><option value="safe">Мінімальний ризик</option><option value="grow">Масштабування</option></select></label>
+<button type="button" id="reset">Повернути приклад</button>
+</form>
+<main class="res"><h2 id="head"></h2><p id="sub"></p><div class="two flt mk"><label>Пошук країни<input id="q" type="search"></label><label>Регіон<select id="reg"></select></label></div><ol id="rank"></ol><button type="button" id="more" style="margin-top:14px"></button></main>
+</div>
+<section class="band"><h2 id="pname"></h2><p id="pst" style="margin-top:14px"></p><div class="g"><div><h3>Правила вивезення з України</h3><div id="prul"></div></div><div><h3>Що входить до групи</h3><p class="mut" id="pexp"></p><div id="ph6"></div></div></div></section>
+<section class="band det mk"><h2 id="mname"></h2><div id="warn"></div><div class="kpi" id="kpi"></div></section>
+<section class="band g mk">
+<div><h3>Попит і прогноз</h3><p class="mut" id="fnote"></p><svg id="ch" role="img" aria-label="Імпорт за роками та прогноз"></svg><details><summary>Дані таблицею</summary><div class="scroll" id="tbl"></div></details></div>
+<div><h3>Хто вже постачає</h3><p class="mut" id="cnote"></p><div id="comp"></div></div>
+<div><h3>Рентабельність одного кілограма</h3><p class="mut" id="pnote"></p><div id="wf"></div>
+<div class="two" style="margin-top:14px"><label>Мито, %<input id="tar" type="number" min="0" max="3000" step="0.1" inputmode="decimal"></label><label>Доставка, $/кг<input id="log" type="number" min="0" step="any" inputmode="decimal"></label></div><small id="tnote"></small></div>
+<div><h3>Доставка: від найдешевшої до найдорожчої</h3><p class="mut" id="lnote"></p><div class="scroll" id="lt"></div></div>
+<div><h3>Мито, квота і ПДВ</h3><div id="tax"></div></div>
+<div><h3>Чи пустять товар</h3><div id="adm"></div></div>
+<div><h3>Право перевезення</h3><div id="law"></div></div>
+<div><h3>Ризики</h3><p class="mut">Довша смуга означає вищий ризик, від 0 до 100.</p><div id="risk"></div><h3 style="margin-top:26px">З чого складається бал</h3><div id="parts"></div></div>
+</section>
+<section class="band det mk"><div class="rep"><h2>Звіт про вихід на ринок</h2><div id="rep"></div><button type="button" id="copy" style="margin-top:12px">Скопіювати звіт</button> <small id="cmsg" role="status"></small></div></section>
+<section class="band"><h2>Усі товари</h2><p id="covp" style="margin-top:14px"></p><div class="fl"><label>Назва або код<input id="aq" type="search"></label><label>Статус вивезення<select id="as"></select></label><label>Розділ УКТЗЕД<select id="ac"></select></label></div><div class="scroll" id="all"></div><button type="button" id="am" style="margin-top:14px"></button></section>
+<section class="band det"><h3>Що перевірено, а що ні</h3><div id="cov"></div>
+<h3 style="margin-top:26px">Методика та джерела</h3>
+<p><b>Перелік товарів.</b> Чотиризначні групи, експорт яких з України у 2024 році становив щонайменше $10 000 за даними <a href="https://comtradeplus.un.org/">UN Comtrade</a>. Новіших річних даних Україна туди ще не подала. Назви груп скорочені, вони не є офіційним текстом УКТЗЕД.</p>
+<p><b>Торгівля.</b> <a href="https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37">BACI, CEPII</a>, 2019–2024, вартість на умовах FOB. Показано ринки з імпортом від $50 000 хоча б в одному з трьох останніх років. Росію та Білорусь вилучено з ринків.</p>
+<p><b>Ціна.</b> Орієнтир: фактична ціна українських поставок на цей ринок (медіана трьох останніх років) плюс базова доставка. Де таких поставок немає, береться середня ціна імпорту зі знижкою, типовою для українського товару, і 8% на доставку. Ці 8% є припущенням. Вважається, що конкуренти платять таке саме базове мито. Чотиризначна група змішує різні товари, тому замініть ціну своєю.</p>
+<p><b>Мито.</b> <a href="https://wits.worldbank.org/">WITS / UNCTAD TRAINS</a>, рік указано біля ставки. Для групи це середнє, зважене за українським експортом.</p>
+<p><b>ПДВ.</b> Стандартні ставки: <a href="https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates">PwC</a>. Знижені: <a href="https://taxfoundation.org/data/all/eu/value-added-tax-vat-rates-europe/">Tax Foundation</a> і <a href="https://trykintsugi.com/vat-rates">Kintsugi</a>.</p>
+<p><b>Доставка.</b> Це модель, а не тарифи перевізників: фура $1,3–2,6 за км, контейнер за відстанню, для сипких і наливних вантажів від 3 000 т на рік також судно. Воєнне страхування не враховано.</p>
+<p><b>Конвенції.</b> Учасники CMR, TIR, ATP: <a href="https://treaties.un.org/">реєстр договорів ООН</a>. Монреальська конвенція: перелік із Вікіпедії.</p>
+<p>Прогноз орієнтовний: лише шість річних точок. Це тестова версія, а не юридична чи фінансова порада.</p></section>
+<div id="tip"></div>
+<script src="products.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),G=window.UEN_P,X={m:G.m},Y=[2019,2020,2021,2022,2023,2024],DB={};
+const PR=Object.fromEntries(G.p.map(p=>[p[0],{n:p[1],x:p[2],st:p[3],r:p[4],p0:p[5],h:p[6]}]));
+const LD={94:6,42:6,43:5,46:4,48:14,44:20,49:16,30:8,33:12,"06":8,"07":18,"08":18,"02":20,"03":20,"04":20,19:12,18:16,21:16,22:21,84:12,85:10,87:10,90:5,91:4,92:5,93:5,95:6,96:8,66:4,67:4,71:1,88:2,39:12,40:12,70:15};
+const ldOf=p=>{const c=+p.slice(0,2);return p==='7308'||p==='7610'?14:p==='3923'||p==='6806'?6:LD[p.slice(0,2)]??(c>=61&&c<=65?8:c>=50&&c<=63?12:22)};
+const BULK=new Set("1001 1002 1003 1004 1005 1007 1008 1201 1205 1206 2302 2303 2304 2306 1507 1512 1514 2501 2505 2507 2508 2517 2520 2523 2601 2602 2614 2618 2619 2701 2704 2710 3102 3105 7201 7202 7203 7206 7207 7208 7209 7210 7213 7214".split(" "));
+const COLD=new Set("0201 0202 0203 0204 0206 0207 0302 0303 0304 0401 0403 0405 0406 0407 0408 0702 0703 0704 0706 0707 0708 0709 0710 0806 0808 0809 0810 0811 2004 2105".split(" "));
+const NOSHIP={"2716":"Електроенергія передається мережею, тож модель доставки фурою чи судном тут не діє.","2711":"Газ іде трубою або цистернами. Модель доставки тут дуже приблизна.","8602":"Рухомий склад їде власним ходом. Модель доставки тут не підходить.","8606":"Рухомий склад їде власним ходом. Модель доставки тут не підходить.","8802":"Літальні апарати не перевозять фурами. Модель доставки тут не підходить."};
+for(const c of["8901","8903","8904","8905","8906","8907"])NOSHIP[c]="Судна зазвичай ідуть своїм ходом або буксируються. Модель доставки тут не підходить.";
+const STL=new Set(G.steel),MAIN=new Set(G.main);
+const SN={ban:'Заборонено',res:'Можна за умовами',nv:'Не перевірено повністю',ok:'Заборон не знайдено'};
+const AS={ban:'заборона імпорту',no:'не допущено',dbt:'допуск під сумнівом',part:'допуск частковий',ok:'допуск знайдено',nv:'допуск не перевірено'};
+const srcs=a=>a.length?` <span class="src">Джерело: ${a.map(k=>`<a href="${G.s[k][1]}">${G.s[k][0]}</a>`).join('; ')}.</span>`:'';
+const rul=(p,i)=>[...(EU.has(i)?G.r[p].e:[]),...(G.r[p].d[i]||[])],adm=(p,i)=>{const k=rul(p,i).map(x=>x[0]);return['ban','no','dbt','part','ok'].find(q=>k.includes(q))||'nv'};
+const EU=new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split(" "));
+const RG={ECS:"Європа і Центральна Азія",NAC:"Північна Америка",EAS:"Східна Азія і Океанія",MEA:"Близький Схід і Північна Африка",LCN:"Латинська Америка і Кариби",SSF:"Африка на південь від Сахари",SAS:"Південна Азія"};
+const isFood=p=>/^(02|03|04|07|08|09|10|11|15|16|17|18|19|20|21)/.test(p);
+const MEP=Object.fromEntries(Object.entries(G.mep).map(([k,v])=>[k,{DAP:v[0],CIF:v[1],DDP:v[2]}]));
+const SAN=new Set("IR SY AF MM CU VE SD YE LY".split(" "));
+// коефіцієнт дороги до прямої відстані: об'їзд Росії, Білорусі та моря
+const FTA=new Set("GB CH NO IS LI CA IL MD GE MK ME".split(" "));
+const RF={FI:1.9,EE:1.6,LV:1.5,SE:1.6,NO:1.5,GB:1.3,IE:1.4,GE:2,AM:2,AZ:2.2,KZ:2.2,UZ:2.2,TM:2.2,KG:2.2,TJ:2.2},SEA=new Set(["IS","GL","FO"]);
+function ship(i,s,sc){const p=s.prod,M=X.m[i],k=M.k||8000,road=(M.r==="ECS"||EU.has(i))&&!SEA.has(i),z=COLD.has(p)?1.35:1,D=road?k*(RF[i]||1.3):Math.max(2500,k*1.6);
+ const a=road?150+1.3*D:1600+.12*D,b=road?600+2.6*D:4700+.38*D,mid=(x,y)=>sc==="min"?x:sc==="max"?y:(x+y)/2,c=mid(a,b)*z,d=road?[D/700+1,D/450+5]:[D/800+10,D/450+25];
+ const o={mode:road?'road':'box',road,D,c,kg:c/s.load/1000,days:mid(d[0],d[1])};
+ if(BULK.has(p)&&s.cap>=3000){const S=Math.max(2500,k*1.6),t=mid(40+.0025*S,85+.006*S);if(t/1000<o.kg)return{mode:'bulk',road:false,D:S,c:t,kg:t/1000,days:mid(S/600+12,S/400+30)}}
+ return o}
+function duty(i,p,e,sc){ // [ставка, пояснення, надійність]
+ const t=e[5],m=t?t[0]:null,hid=t&&t[4],y=t?t[3]:0,rg=t&&t[2]>t[1]?`; у групі від ${n(t[1],1)} до ${n(t[2],1)}%`:'',max=sc==='max';
+ if(i==='GB')return[0,'Велика Британія скасувала мито й тарифні квоти для України',true];
+ if(EU.has(i)){
+  if(STL.has(p))return max?[50,'поза квотою ЄС на сталь',true]:[0,'у межах квоти ЄС на сталь',true];
+  const q=G.r[p].e.some(x=>x[0]==='quota');
+  if(max)return m!=null?[m,(q?'поза квотою':'якщо не підтвердити походження')+`, загальна ставка ${y} рік`+rg,!hid]:[20,'поза преференцією, припущення',false];
+  return q?[0,MAIN.has(p)?'у межах квоти ЄС для України':'у межах квоти ЄС або за Угодою про асоціацію; квота стосується частини кодів',MAIN.has(p)]:[0,'за Угодою про асоціацію; у переліку квот цієї групи немає, код перевірте в TARIC',false]}
+ if(i==='AE'&&!max)return[0,'угода CEPA діє з 1 липня 2026 року; без мита близько 97% експорту, перевірте свій код',false];
+ if(e[6]&&!e[6][1])return[max&&m!=null?m:e[6][0],max&&m!=null?'загальна ставка, якщо не підтвердити походження':'преференція для України за даними WITS',true];
+ if(m!=null)return[max?t[2]:sc==='min'?t[1]:m,`загальна ставка за ${y} рік`+rg+(hid?'; частина ставок у сумі за кг, а не у відсотках':''),!hid&&t[2]-t[1]<=5];
+ if(t)return[sc==='min'?5:max?50:20,'країна задає мито в сумі за кг, тож WITS не дає відсотка; це припущення',false];
+ return[sc==='min'?0:max?25:10,'ставки для цієї країни в зібраних даних WITS немає; це припущення',false]}
+const W={bal:[20,15,30,10,15,10],prof:[10,10,50,10,10,10],safe:[15,10,20,15,35,5],grow:[30,25,15,5,5,20]};
+const PN=["Розмір попиту","Динаміка попиту","Рентабельність","Присутність України","Надійність ринку","Завантаження потужності"];
+const dn=new Intl.DisplayNames(['uk'],{type:'region'}),nm=i=>{try{return /^[A-Z]{2}$/.test(i)?dn.of(i):'Інші'}catch{return 'Інші'}};
+const n=(x,d=0)=>x.toLocaleString('uk-UA',{maximumFractionDigits:d,minimumFractionDigits:d});
+const usd=x=>{const a=Math.abs(x),s=x<0?'−$':'$';return a>=1e9?s+n(a/1e9,2)+' млрд':a>=1e6?s+n(a/1e6,a<1e7?1:0)+' млн':a>=1e4?s+n(a/1e3)+' тис.':s+n(a)};
+const pc=(x,d=0)=>(x<0?'−':'')+n(Math.abs(x)*100,d)+'%',cl=x=>Math.max(0,Math.min(1,x));
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const pr=x=>{const a=Math.abs(x);return n(x,a===0||a>=1e3?0:a>=1?2:a>=.1?3:4)},s2=x=>+x.toPrecision(2);
+const ex=p=>{const a=PR[p].p0||med(Object.values(DB[p]||{}).map(e=>e[1]).filter(Boolean).concat(0).sort((x,y)=>y-x).slice(0,40))||1;return{prod:p,cost:+(a*.75).toPrecision(3),cap:s2(6e5/a/1000),load:ldOf(p),bud:60000,fix:15000,pos:100,base:'ua',days:60,goal:'bal',sc:'base',inc:'DAP',reg:'',ov:{},sel:null,all:false}};
+const xdOf=(p,i)=>{const x=G.xd[p];return x?(EU.has(i)||i==='GB'?x[1]:x[0]):0};
+let S,find='';
+function fc(v){ // приглушений лог-тренд: останнє значення + середній приріст, що згасає
+ const p=v.map((x,i)=>[i,x]).filter(q=>q[1]>0),g=[];for(let i=1;i<p.length;i++)g.push(Math.log(p[i][1]/p[i-1][1]));
+ const m=g.length?Math.max(-.4,Math.min(.4,g.reduce((a,b)=>a+b,0)/g.length)):0,sd=g.length>1?Math.min(1,Math.sqrt(g.reduce((a,b)=>a+(b-m)**2,0)/(g.length-1))):.35,L=p[p.length-1];
+ let c=0;const out=[1,2,3].map(h=>{c+=m*0.7**h;const mid=L[1]*Math.exp(c),k=Math.exp(1.28*sd*Math.sqrt(h));return[mid,mid/k,mid*k]});
+ return{last:L[1],yi:L[0],cagr:Math.exp(m)-1,sd,out}}
+function cost(r,s,sc){ // гроші на кілограм для одного сценарію
+ const o=s.ov[s.prod+r.i]||{},L=ship(r.i,s,sc),T=duty(r.i,s.prod,r.e,sc),tar=o.tar??T[0],log=o.log??L.kg,q={L,T,tar,log};
+ // покупець порівнює ціну вже з доставкою та базовим митом
+ q.sell=(r.p+r.fr)*(1+r.t0/100)*s.pos/100;q.con=s.inc==='DDP'?q.sell:q.sell/(1+tar/100);
+ const inc=s.inc==='DDP'?'DDP':L.road?'DAP':'CIF',f=MEP[s.prod]?.[inc];q.f0=f;q.inc=inc;
+ if(f&&q.con<f){q.up=q.con;q.con=f;q.sell=s.inc==='DDP'?f:f*(1+tar/100)}
+ q.duty=q.sell-q.sell/(1+tar/100);q.net=q.sell-q.duty;q.xd=Math.max(0,q.net-log)*xdOf(s.prod,r.i)/100;q.unit=q.net-log-q.xd-s.cost;q.mar=q.unit/q.net;return q}
+const tn=v=>{const t=v/1000;return t>=1?n(t,t<10?1:0)+' т':n(v,v<10?2:0)+' кг'};
+function calc(s){
+ const D=DB[s.prod]||{},rows=[];
+ for(const i in D){const e=D[i];if(!(e[1]>0))continue;rows.push({i,e,M:X.m[i],raw:e[1],uap:e[4]>0?e[4]:null,big:Math.max(...e[0])>=1000})}
+ if(!rows.length)return rows;
+ const bg=rows.some(r=>r.big)?rows.filter(r=>r.big):rows,typ=med(bg.map(r=>r.raw)),qq=bg.filter(r=>r.uap).map(r=>r.uap/r.raw),disc=qq.length?Math.min(1,med(qq)):1,p0=PR[s.prod].p0,top=p0?Math.min(1.8*Math.max(typ,p0),2*p0):1.8*typ;
+ for(const r of rows){const e=r.e;
+  const own=s.base!=='avg'&&r.uap;r.f=fc(e[0]);r.disc=disc;r.p=Math.min(own?r.uap:s.base==='avg'?r.raw:r.raw*disc,top);r.odd=r.raw>1.8*typ||r.raw<.5*typ||(own?r.uap:r.raw*disc)>top;
+  r.fr=own?ship(r.i,s,'base').kg:r.p*.08;r.t0=duty(r.i,s.prod,e,'base')[0];
+  Object.assign(r,cost(r,s,s.sc));r.ad=adm(s.prod,r.i);
+  r.dear=r.up!=null&&r.con>r.raw*1.08*1.1;
+  const li=r.f.yi,wl=(e[2]>0?e[2]:e[0][li]/r.raw)*1000,V=r.M.vat;r.vat=V?V[1]:null;r.vkg=r.sell*(r.vat||0)/100;
+  const lim={'потужність':s.cap*1000,'місткість ринку':wl*.01,'обігові кошти':Math.max(0,s.bud-s.fix)*365/(s.days+r.L.days)/(s.cost+r.log+r.xd+(s.inc==='DDP'?r.duty+r.vkg:0))};
+  r.lim=Object.keys(lim).reduce((a,b)=>lim[b]<lim[a]?b:a);r.vol=lim[r.lim];r.profit=r.vol*r.unit;r.ua=e[0][5]?Math.min(1,e[3][2]/e[0][5]):0;
+  const rl=r.M.rl,lp=r.M.lpi;
+  r.rk=[["Коливання попиту",cl(r.f.sd/.35),.3],["Правове середовище",rl==null?.7:cl((1.8-rl)/2.8),.25],["Якість логістики країни",lp==null?.7:cl((4.2-lp)/1.8),.2],["Вага доставки в ціні",cl(r.log/r.net/.3),.25]];
+  r.risk=r.rk.reduce((a,x)=>a+x[1]*x[2],0);
+  r.pt=[cl((Math.log10(r.f.last*1000)-6)/3.5),cl((r.f.cagr+.05)/.2),cl(r.mar/.4),cl(Math.sqrt(r.ua/.2)),1-r.risk,cl(r.vol/(s.cap*1000))];
+  r.score=r.pt.reduce((a,x,k)=>a+x*W[s.goal][k],0);
+  r.cap=PR[s.prod].st==='ban'?5:r.ad==='ban'||r.ad==='no'?10:r.unit<=0?35:r.ad==='dbt'?40:SAN.has(r.i)?35:r.dear?40:100;r.score=Math.min(r.cap,r.score)}
+ return rows.sort((a,b)=>b.score-a.score)}
+const row=(a,w,b,c='')=>`<div class="row"><span>${a}</span><span class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,w))}%"></i></span><b>${b}</b></div>`;
+let cur,R;
+function render(){
+ const P=PR[S.prod];$('pcur').innerHTML=`Обрано: <b>${P.n}</b>, код ${S.prod}`;prod();
+ if(!DB[S.prod]){$('head').textContent='Завантажую дані ринків…';return}
+ R=calc(S);for(const q of document.querySelectorAll('.mk'))q.hidden=!R.length;if(!R.length){cur=null;$('head').textContent='Для цього товару немає даних про ринки';$('sub').textContent=S.prod==='2716'?'Для електроенергії світова база торгівлі не має даних про вагу, тому ціну за кілограм порахувати не можна. Правила вивезення наведено нижче.':'Цю групу додано до класифікації у 2022 році, а світові дані торгівлі зібрано за версією 2017 року. Правила вивезення наведено нижче.';$('rank').innerHTML='';$('more').hidden=true;return}
+ cur=R.find(r=>r.i===S.sel)||R[0];const b=R[0],okk=r=>r.unit>0&&r.cap===100,good=R.filter(okk).length;
+ $('head').textContent=P.st==='ban'?'Експорт цього товару заборонено':b.unit>0?`Перший ринок для перевірки: ${nm(b.i)}`:'За цих умов жоден ринок не прибутковий';
+ $('sub').textContent=P.st==='ban'?'Нижче показано лише попит. Причину й джерело дивіться в правилах вивезення.':b.unit>0?`${P.n}: ${good} з ${R.length} ринків прибуткові за моделлю й без виявлених бар’єрів. Це не означає, що товар допущено: статус допуску вказано під назвою країни. Зірочка (*) означає, що ставка мита припущена або неточна.`:'Спробуйте знизити собівартість або підвищити ціну.';
+ const F=R.filter(r=>(!S.reg||r.M.r===S.reg)&&(!find||nm(r.i).toLowerCase().includes(find.toLowerCase())));
+ $('rank').innerHTML=(S.all?F:F.slice(0,10)).map(r=>`<li><button type="button" data-i="${r.i}" aria-pressed="${r===cur}"><span>${nm(r.i)}<small class="mut">${AS[r.ad]}</small></span><span class="bar"><i style="width:${r.score}%"></i></span><b>${n(r.score)}</b><span class="${okk(r)?'':'neg'}">${P.st==='ban'||r.ad==='ban'||r.ad==='no'?'заборона':r.unit<=0?'збиток':r.cap<100?'бар’єр':'маржа '+pc(r.mar)+(r.T[2]||S.ov[S.prod+r.i]?.tar!=null?'':' *')}</span></button></li>`).join('');
+ $('more').hidden=F.length<=10;$('more').textContent=S.all?'Показати перші 10':`Показати всі ${F.length}`;
+ const r=cur,K=1000,ly=Y[r.f.yi],pay=r.profit>0?S.fix/r.profit*12:null;
+ $('mname').textContent=nm(r.i);
+ $('kpi').innerHTML=[[usd(r.f.last*K),`імпорт за ${ly} рік`],[usd(r.profit),'прибуток за рік, якщо продати весь обсяг'],[tn(r.vol),`реальний обсяг; обмежує ${r.lim}`],[pay==null?'немає':pay<1?'< 1 міс.':n(pay)+' міс.','окупність разових витрат']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+ $('fnote').textContent=`Середній приріст імпорту ${pc(r.f.cagr,1)} на рік у доларах. Пунктир і зона показують прогноз на три роки.`;
+ draw();
+ const e=r.e;$('tbl').innerHTML='<table><tr><th>Рік</th><th>Імпорт</th><th>З України</th></tr>'+Y.map((y,k)=>`<tr><td>${y}</td><td>${e[0][k]?usd(e[0][k]*K):'немає даних'}</td><td>${k>2?usd(e[3][k-3]*K):'–'}</td></tr>`).join('')+r.f.out.map((o,h)=>`<tr><td>${ly+h+1}, прогноз</td><td>${usd(o[0]*K)}</td><td>–</td></tr>`).join('')+'</table>';
+ if(e[8]&&e[8].length){const mx=e[8][0][1]/1000,has=e[8].some(c=>c[0]==='UA');
+  $('cnote').textContent=`Частки імпорту за 2024 рік. ${e[7]>.25?'Ринок сконцентрований: кілька постачальників тримають більшість.':e[7]>.15?'Помірна концентрація постачальників.':'Постачальників багато, домінування немає.'}`;
+  $('comp').innerHTML=e[8].map(c=>row(nm(c[0])+(c[2]?` <small>$${pr(c[2])}/кг</small>`:''),c[1]/1000/mx*100,pc(c[1]/1000,1),c[0]==='UA'?'ua':'')).join('')+(has?'':row('Україна',r.ua/mx*100,pc(r.ua,1),'ua'))}
+ else{$('cnote').textContent='Імпорт у 2024 році менший за $500 тис., тому конкурентів не показано. Відома лише частка України.';$('comp').innerHTML=row('Україна',r.ua*100,pc(r.ua,1),'ua')}
+ $('pnote').textContent=`Без доставки: середня ціна імпорту $${pr(r.raw)}/кг, ${r.uap?`українські поставки $${pr(r.uap)}/кг`:'помітних українських поставок немає'}. Для покупця ваш товар із доставкою й митом коштує $${pr(r.sell)}/кг.`+(!r.uap&&S.base==='ua'&&r.disc<1?` Застосовано типову для українського товару знижку ${pc(1-r.disc)}.`:'')+(r.odd?' Ціна тут дуже відрізняється від інших ринків або від середньої ціни експорту з України. Можливо, це інший товар тієї самої групи, тому надто високу ціну обмежено.':'');
+ $('wf').innerHTML=[['Ціна для покупця',r.sell],['Мито '+n(r.tar,1)+'%',-r.duty],['Доставка',-r.log],...(r.xd?[['Вивізне мито '+xdOf(S.prod,r.i)+'%',-r.xd]]:[]),['Собівартість',-S.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,S.cost)*100,(q[1]<0?'−':'')+'$'+pr(Math.abs(q[1])))).join('')+row(r.unit>0?'Прибуток':'Збиток',Math.abs(r.unit)/Math.max(r.sell,S.cost)*100,(r.unit<0?'−':'')+'$'+pr(Math.abs(r.unit)),'ua');
+ for(const k of['tar','log'])if(document.activeElement!==$(k))$(k).value=+r[k].toPrecision(3);
+ $('tnote').textContent='Впишіть ставку митного брокера або перевізника, і рейтинг перерахується. Мито, вище за базове, зменшує ваш прибуток.';extra(r);
+ $('risk').innerHTML=r.rk.map(q=>row(q[0],q[1]*100,n(q[1]*100))).join('')+row('<strong>Загальний ризик</strong>',r.risk*100,n(r.risk*100),'ua');
+ $('parts').innerHTML=r.pt.map((q,k)=>row(PN[k],q*100,`${n(q*W[S.goal][k])} з ${W[S.goal][k]}`)).join('');
+ const alt=R.filter(q=>q!==r&&okk(q)).slice(0,2).map(q=>nm(q.i)).join(', '),top=[...r.rk].sort((a,b)=>b[1]*b[2]-a[1]*a[2])[0];
+ const be=(S.cost/(1-xdOf(S.prod,r.i)/100)+r.log)*(1+r.tar/100),qa=cost(r,S,'min'),qb=cost(r,S,'max');
+ $('rep').innerHTML=`<p style="margin-top:14px">${P.n} (HS ${S.prod}), ринок: ${nm(r.i)}. Бал ${n(r.score)} зі 100, місце ${R.indexOf(r)+1} з ${R.length}.</p>
+<p>Вивезення з України: ${SN[P.st].toLowerCase()}. Імпорт у країну: ${AS[r.ad]}.</p><h3>Висновок</h3><p>${P.st==='ban'?'Експорт цього товару з України зараз заборонено.':r.ad==='ban'||r.ad==='no'?'Країна не допускає цей товар з України, тож розрахунок має лише довідкове значення.':r.unit<=0?'За поточних умов продаж збитковий. Виходити на цей ринок варто лише з вищою ціною або нижчими витратами.':r.score>=60?'За цифрами ринок підходить для пріоритетної перевірки: підтвердьте допуск і шукайте перших покупців.':'Ринок можливий, але спершу перевірте слабкі місця нижче.'}</p>
+<h3>Ключові цифри</h3><ul><li>Імпорт країни: ${usd(r.f.last*K)} (${ly}); прогноз на ${ly+1}: ${usd(r.f.out[0][0]*K)}, діапазон ${usd(r.f.out[0][1]*K)} – ${usd(r.f.out[0][2]*K)}.</li><li>Частка України: ${pc(r.ua,1)}.</li><li>Ціна беззбитковості: $${pr(be)}/кг проти $${pr(r.sell)}/кг у розрахунку.</li><li>Обсяг ${tn(r.vol)} на рік, виторг ${usd(r.vol*r.sell)}, прибуток до податків ${usd(r.profit)}, якщо продати весь обсяг</li><li>Прибуток на кілограм: від $${pr(qb.unit)} за найвищих витрат до $${pr(qa.unit)} за найнижчих.</li><li>Мито ${n(r.tar,1)}%: ${r.T[1]}.</li><li>ПДВ при імпорті: ${vt(r)}.</li>${MEP[S.prod]?`<li>Мінімальна експортна ціна (${r.inc}, грудень 2026): $${n(r.f0,3)}/кг.</li>`:''}<li>Головний ризик: ${top[0].toLowerCase()}.</li></ul>
+<h3>Що зробити далі</h3><ul><li>Підтвердити мито й квоту для повного коду товару та отримати сертифікат походження (EUR.1 або декларацію), якщо є преференція.</li><li>Отримати письмове підтвердження допуску товару від покупця або органу країни.</li><li>З'ясувати вимоги до сертифікації, маркування й пакування.</li><li>Отримати дві-три реальні пропозиції перевізників і замінити ними $${pr(r.log)}/кг.</li><li>Запитати ціну в п'яти імпортерів і порівняти з $${pr(r.sell)}/кг.</li>${r.lim==='обігові кошти'?'<li>Обсяг стримують обігові кошти: розгляньте передоплату або експортне кредитування.</li>':''}${alt?`<li>Паралельно розглянути: ${alt}.</li>`:''}</ul>`;
+ try{localStorage.setItem('uen4',JSON.stringify(S))}catch{}
+ window.claude?.hot?.snapshot?.(()=>S)}
+const r0=()=>cur&&S&&DB[S.prod];
+function draw(){
+ const s=$('ch');if(!r0())return;const w=s.clientWidth,h=260,r=cur;if(!w||!r)return;
+ const L=78,Rr=14,T=26,B=28,ly=r.f.yi,N=ly+3,x=k=>L+(w-L-Rr)*k/N,mx=Math.max(...r.e[0],...r.f.out.map(o=>o[2])),y=v=>h-B-(h-T-B)*v/mx;
+ const P=r.e[0].map((v,k)=>[k,v]).filter(q=>q[1]>0),F=[[ly,r.f.last],...r.f.out.map((o,k)=>[ly+k+1,o[0]])];
+ const pl=a=>a.map((q,k)=>(k?'L':'M')+x(q[0])+' '+y(q[1])).join('');
+ const band=[[ly,r.f.last],...r.f.out.map((o,k)=>[ly+k+1,o[2]]),...r.f.out.map((o,k)=>[ly+k+1,o[1]]).reverse()];
+ const step=w<420?2:1;
+ s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ s.innerHTML=[.5,1].map(q=>`<line x1="${L}" x2="${w-Rr}" y1="${y(mx*q)}" y2="${y(mx*q)}" stroke="var(--line)"/><text x="0" y="${y(mx*q)+5}">${usd(mx*q*1000)}</text>`).join('')+`<line x1="${L}" x2="${w-Rr}" y1="${h-B}" y2="${h-B}" stroke="var(--mut)"/><path d="${pl(band)}Z" fill="var(--teal)" opacity=".16"/><path d="${pl(P)}" fill="none" stroke="var(--teal)" stroke-width="2"/><path d="${pl(F)}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5"/>`+[...P,...F.slice(1)].map((q,k)=>`<circle cx="${x(q[0])}" cy="${y(q[1])}" r="4" fill="${q[0]>ly?'var(--bg)':'var(--teal)'}" stroke="var(--teal)" stroke-width="2"/>`).join('')+Array.from({length:N+1},(_,k)=>k%step?'':`<text x="${x(k)}" y="${h-8}" text-anchor="${k==N?'end':'middle'}">${2019+k}</text>`).join('');
+ s.onpointermove=ev=>{const b=s.getBoundingClientRect(),k=Math.max(0,Math.min(N,Math.round((ev.clientX-b.left-L)/(w-L-Rr)*N))),q=[...P,...F.slice(1)].find(z=>z[0]===k);if(!q)return s.onpointerleave();const t=$('tip');t.textContent=`${2019+k}${k>ly?', прогноз':''}: ${usd(q[1]*1000)}`;t.style.display='block';t.style.left=Math.min(ev.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=ev.clientY-40+'px'};
+ s.onpointerleave=()=>$('tip').style.display='none'}
+function vt(r){const V=r.M.vat,rd=isFood(S.prod)&&r.M.red;return !V?'немає даних':V[1]===0?(r.i==='US'?'немає; у штатах діє податок з продажу':'немає'):(V[0]!==V[1]?`${n(V[0],1)}–${n(V[1],1)}%`:`${n(V[1],1)}%`)+(rd&&rd<V[1]?`; найнижча знижена ставка в країні ${n(rd,1)}%`:'')}
+function extra(r){
+ const w=[];const P=PR[S.prod],ru=rul(S.prod,r.i);if(P.st==='ban')w.push('Експорт цього товару з України заборонено. Розрахунок нижче лише довідковий.');
+ for(const x of ru)if(x[0]==='ban'||x[0]==='no')w.push(x[1]+srcs(x[2]));
+ if(SAN.has(r.i))w.push('Потрібна санкційна перевірка країни, банку й покупця до будь-яких домовленостей.');
+ if(NOSHIP[S.prod])w.push(NOSHIP[S.prod]+' Впишіть власну вартість доставки.');
+ if(r.up!=null)w.push(`За ціною $${pr(r.up)}/кг експорт заборонено: контракт був би нижчим за мінімальну експортну ціну $${pr(r.f0)}/кг (${r.inc}, грудень 2026). У розрахунку ціну піднято до дозволеної.`+(r.dear?' Це дорожче за середній імпорт на ринку, тож продати буде важко.':''));
+ $('warn').innerHTML=w.map(x=>`<p class="warn">${x}</p>`).join('');
+ const Q=['min','base','max'].map(k=>cost(r,S,k)),nmz=['Найдешевша','Базова','Найдорожча'],un={road:'фуру',box:'контейнер',bulk:'тонну'}[r.L.mode];
+ $('lnote').textContent=({road:'Фура, приблизно ',box:'Фура до порту і морський контейнер, приблизно ',bulk:'Доставка до порту і балкер або танкер, приблизно '}[r.L.mode])+n(Math.round(r.L.D/100)*100)+' км. Оцінка за моделлю, не тариф.';
+ $('lt').innerHTML=`<table><tr><th>Варіант</th><th>$ за ${un}</th><th>$/кг</th><th>Днів</th><th>Прибуток, $/кг</th></tr>`+Q.map((q,k)=>`<tr><td>${nmz[k]}</td><td>${n(q.L.c)}</td><td>${pr(q.L.kg)}</td><td>${n(q.L.days)}</td><td class="${q.unit<0?'neg':''}">${(q.unit<0?'−':'')+pr(Math.abs(q.unit))}</td></tr>`).join('')+'</table><small>Прибуток враховує й мито відповідного сценарію.</small>';
+ const e=r.e,t=e[5],li=[`<b>Мито в розрахунку: ${n(r.tar,1)}%.</b> ${r.T[1][0].toUpperCase()+r.T[1].slice(1)}.${r.T[2]?'':' Підтвердьте в брокера.'}`];
+ if(t&&t[0]!=null&&t[0]!==r.tar)li.push(`Загальна ставка без преференції: ${n(t[0],1)}% (${t[3]}${t[4]?', неповна':''}).`);
+ for(const x of ru)if(x[0]==='quota'||x[0]==='info')li.push(x[1]+srcs(x[2]));
+ if(EU.has(r.i)){if(ru.some(x=>x[0]==='quota'))li.push('Залишок квоти перевіряйте перед відвантаженням.')}else li.push('Квоти цієї країни не перевірено.');
+ if(FTA.has(r.i)&&r.i!=='GB'&&!e[6]&&r.tar>0)li.push('З цією країною є угода про вільну торгівлю, але пільгової ставки для цього коду в даних немає. Вона може бути нижчою.');
+ li.push(`<b>ПДВ при імпорті: ${vt(r)}.</b>`+(r.vat?` За найвищою ставкою це до $${pr(r.vkg)}/кг, ${S.inc==='DDP'?'які сплачуєте ви: суму враховано в обігових коштах. Для відшкодування зазвичай потрібна місцева реєстрація.':'які сплачує покупець і зазвичай відносить на податковий кредит.'}`:''));
+ li.push('Експорт з України оподатковується ПДВ за ставкою 0%.');
+ $('tax').innerHTML='<ul>'+li.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ const a=[],p=S.prod,ch=+p.slice(0,2);
+ for(const x of ru)if(['ban','no','dbt','ok','part','nv'].includes(x[0]))a.push(x[1]+srcs(x[2]));
+ if(!a.length)a.push('<b>Допуск цього товару в цій країні не перевірено.</b> Потрібна відповідь її органу або покупця.');
+ const tip=ch<=5||ch===16?'ветеринарний сертифікат, часто затвердження підприємства й аналізи на залишки':ch<=14?'фітосанітарний сертифікат, для їжі межі залишків пестицидів і мікотоксинів':ch<=22?'етикетка мовою країни: склад, алергени, поживна цінність; інколи реєстрація виробника':ch===23?'реєстрація виробника кормів і аналізи':ch===24?'акциз, ліцензії імпортера й особливе маркування':ch===30?'реєстрація лікарського засобу та ліцензія імпортера':ch===33||ch===34?'оцінка безпеки, реєстрація продукту й місцева відповідальна особа':ch>=28&&ch<=38?'паспорт безпеки, хімічна реєстрація (у ЄС це REACH) і правила перевезення небезпечних вантажів':ch===44||ch===46?'фітосанітарні вимоги й тара за стандартом ISPM 15':ch>=50&&ch<=65?'маркування складу волокон або матеріалів мовою країни':ch>=84&&ch<=90?'оцінка відповідності, технічна документація й маркування, у ЄС це CE':ch===95?'вимоги безпеки іграшок і маркування':ch===93?'дозволи на ввезення зброї':'технічні стандарти, сертифікат походження й маркування';
+ a.push(`Що зазвичай потрібно для такої групи: ${tip}. Це загальна підказка, а не перевірена вимога цієї країни.`);
+ $('adm').innerHTML='<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ const c=r.M.cv,l=[];
+ if(r.L.mode==='bulk')l.push('<b>Море навалом або наливом</b>: чартер і коносамент. Застосовне право, демередж і відповідальність визначає договір чартеру.','До порту вантаж іде залізницею або фурою за внутрішніми правилами.');
+ else if(r.L.road){l.push('<b>CMR</b> діє: Україна є учасницею, а для дорожнього договору досить однієї країни. Потрібна накладна CMR; відповідальність перевізника до 8,33 СПЗ за кг.');
+  l.push(c.includes('T')?'<b>TIR</b>: країна є учасницею, можливе перевезення під книжкою МДП.':'<b>TIR</b>: країни немає серед учасників, потрібен інший митний режим транзиту.');
+  if(COLD.has(p))l.push(c.includes('A')?'<b>ATP</b>: країна є учасницею, рефрижератор повинен мати свідоцтво ATP.':'<b>ATP</b>: країни немає серед учасників, діють місцеві вимоги до рефрижератора.');
+  if(EU.has(r.i))l.push('Двосторонні й транзитні рейси з ЄС без дозволів. За повідомленнями ЗМІ, режим продовжено до 31.03.2029.')}
+ else l.push('<b>Море</b>: коносамент. Гаазько-Вісбійські або Гамбурзькі правила залежать від країни та умов коносамента, тож перевірте застереження про застосовне право.','До порту діє дорожня накладна CMR, якщо порт за кордоном.');
+ l.push(c.includes('M')?'<b>Авіа</b>: Монреальська конвенція 1999 року діє між Україною і цією країною.':'<b>Авіа</b>: у переліку Монреальської конвенції країни немає, можливе старіше право.');
+ l.push(`<b>Інкотермс 2020</b>: у розрахунку ${r.inc}. Умова визначає, хто платить за доставку й мито та коли переходить ризик, але не замінює договір.`);
+ $('law').innerHTML='<ul>'+l.map(x=>`<li>${x}</li>`).join('')+'</ul>'}
+const FN=['cost','cap','load','bud','fix','pos','days'];
+function fill(){$('goal').value=S.goal;for(const k of['base','sc','inc','reg'])$(k).value=S[k];for(const k of FN)$(k).value=S[k]}
+window.UEN_D=(c,o)=>{Object.assign(DB,o);LC[c]?.()};
+const LC={},LP={};
+function load(c){return LP[c]??=new Promise((ok,no)=>{LC[c]=ok;const e=document.createElement('script');e.src=`d/${c}.js`;e.onerror=()=>{delete LP[c];no()};document.head.append(e)})}
+async function pick(p,o,go){
+ S=o?{...ex(p),...o,prod:p}:{...ex(p),...(S?{goal:S.goal,inc:S.inc,sc:S.sc,base:S.base,bud:S.bud,fix:S.fix,days:S.days}:{})};fill();render();
+ if(go)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ try{await load(p.slice(0,2))}catch{if(S.prod===p)$('head').textContent='Не вдалося завантажити дані. Оберіть товар ще раз.';return}
+ if(S.prod!==p)return;if(!PR[p].p0&&!o){const q=ex(p);S.cost=q.cost;S.cap=q.cap;fill()}render()}
+function prod(){const P=PR[S.prod],p=S.prod;$('pname').textContent=`${P.n}, код ${p}`;
+ $('pst').innerHTML=`<span class="st ${P.st}">${SN[P.st]}</span> ${{ban:'Діє нульова експортна квота.',res:'Експорт можливий, якщо виконати умови нижче.',nv:'Заборон у прочитаних переліках немає, але частину правил не перевірено.',ok:'У прочитаних переліках квот, ліцензій, вивізних мит і мінімальних цін цієї групи немає. Це не дозвіл: свій десятизначний код підтвердьте в митного брокера.'}[P.st]}`;
+ $('prul').innerHTML='<ul>'+P.r.map(x=>`<li>${x[1]}${srcs(x[2])}</li>`).join('')+`<li><b>З 1 січня 2027 року.</b> Чинна постанова діє до 31.12.2026. На 2027 рік знайдено лише проєкт, тож перед відвантаженням перевірте ухвалений текст.${srcs(['k1795','d27'])}</li></ul>`;
+ $('pexp').textContent=`Експорт з України: ${usd(P.x[0]*1e3)} у 2022, ${usd(P.x[1]*1e3)} у 2023, ${usd(P.x[2]*1e3)} у 2024 році.`+(P.p0?` Середня ціна $${pr(P.p0)}/кг.`:'')+' Найбільші коди:';
+ const m=P.h[0]?.[1]||1;$('ph6').innerHTML=P.h.map(h=>row(h[0].slice(0,4)+' '+h[0].slice(4),h[1]/m*100,usd(h[1]*1e3))).join('')}
+const norm=x=>x.toLowerCase().replace(/[’`ʼ]/g,"'"),hit=(q)=>{q=norm(q).trim();if(!q)return G.p;const d=q.replace(/[\s.]/g,'');if(/^\d+$/.test(d))return G.p.filter(p=>d.length>=4?p[0]===d.slice(0,4):p[0].startsWith(d));const w=q.split(/\s+/).map(x=>x.length>5?x.slice(0,-1):x);return G.p.filter(p=>w.every(x=>norm(p[1]).includes(x)))};
+const byx=a=>[...a].sort((x,y)=>y[2][2]-x[2][2]);
+const outm=q=>{const d=q.replace(/[\s.]/g,''),t=norm(q).trim(),k=/^\d{4,}$/.test(d)?d.slice(0,4):Object.keys(G.out).find(c=>G.out[c]&&t.length>2&&norm(G.out[c][3]).includes(t));if(!(k in G.out))return '';const o=G.out[k];return o?`<li><p><b>${k} ${o[0]}: заборонено.</b> ${o[1]}${srcs(o[2])}</p></li>`:`<li><p>Код ${k}: у 2024 році експорт з України був меншим за $10 000 або його не було, тому групу не розраховано й не перевірено.</p></li>`};
+function plist(){const q=$('pq').value,a=q.trim()?byx(hit(q)):[];$('pl').hidden=!q.trim();$('pl').innerHTML=a.length?(/\d/.test(q)?'':outm(q))+a.slice(0,30).map(p=>`<li><button type="button" data-p="${p[0]}">${p[0]} ${p[1]}<br><small>${SN[p[3]]}</small></button></li>`).join(''):outm(q)||'<li><p>Нічого не знайдено. Спробуйте коротше слово або перші чотири цифри коду. Групи з експортом до $10 000 у 2024 році не включено.</p></li>'}
+let am=20;
+function atab(){const a=byx(hit($('aq').value)).filter(p=>(!$('as').value||p[3]===$('as').value)&&(!$('ac').value||p[0].startsWith($('ac').value)));
+ $('all').innerHTML=a.length?'<table><tr><th>Код</th><th>Товар</th><th>Експорт 2024</th><th>Вивезення</th></tr>'+a.slice(0,am).map(p=>`<tr><td>${p[0]}</td><td><button type="button" data-p="${p[0]}">${p[1]}</button></td><td>${usd(p[2][2]*1e3)}</td><td><span class="st ${p[3]}">${SN[p[3]]}</span></td></tr>`).join('')+'</table>':'<p>За цими умовами товарів немає.</p>';
+ $('am').hidden=a.length<=am;$('am').textContent=`Показати ще (${Math.min(50,a.length-am)} з ${a.length-am})`}
+{const c=G.cov,k=c.st,a=c.adm;
+ $('covp').textContent=`${n(c.hs)} товарні групи. Заборонено ${k.ban}, можна за умовами ${k.res}, частину правил не перевірено для ${k.nv}, заборон не знайдено для ${k.ok}.`;
+ $('cov').innerHTML='<ul>'+[`Товари: усі ${n(c.hs)} групи звірено з переліками квот, ліцензій, вивізних мит і мінімальних цін на 2026 рік. Поза переліком лишилися ${c.out} груп з експортом до $10 000 у 2024 році.`,
+ `Для ${k.nv} груп не перевірено додаткові правила: контроль товарів подвійного використання, вивезення ліків, рідкісних видів або культурних цінностей.`,
+ `Ринки: ${n(c.pairs)} пар «товар і країна» мають дані про попит. Для ${c.none} груп таких даних немає, показано лише правила вивезення.`,
+ `Мито: для ${n(c.dutye)} пар є ставка або правило, для решти ${n(c.pairs-c.dutye)} використано позначене припущення. Ставки здебільшого за 2021 рік, найстаріші за 2015-й.`,
+ `Квоти на імпорт: перевірено лише для ЄС, це ${n(c.quota)} пар. Квоти інших країн не перевірено.`,
+ `Санітарний допуск: знайдено для ${n(a.ok)} пар, частковий для ${n(a.part)}, відмову для ${n(a.no)}, сумнівний для ${n(a.dbt)}. Ще ${n(a.ban)} пар мають заборону імпорту за повідомленнями ЗМІ. Для решти ${n(a.nv)} пар допуск не перевірено.`,
+ 'Технічні стандарти, санкційні списки покупців і податки, крім ПДВ, не перевірено для жодної країни.'].map(x=>`<li>${x}</li>`).join('')+'</ul>'}
+function start(d){let o=d&&d.prod?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('uen4'))}catch{}
+ if(o&&PR[o.prod])pick(o.prod,o);else pick('0409')}
+$('as').innerHTML='<option value="">Усі статуси</option>'+Object.entries(SN).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+$('ac').innerHTML='<option value="">Усі розділи</option>'+[...new Set(G.p.map(p=>p[0].slice(0,2)))].map(c=>`<option>${c}</option>`).join('');
+$('pq').oninput=plist;$('pq').onkeydown=e=>{const b=$('pl').querySelector('button');if(e.key==='Enter'&&b)b.click();if(e.key==='Escape'){$('pq').value='';plist()}};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(b){$('pq').value='';plist();pick(b.dataset.p);$('pq').focus()}};
+for(const k of['aq','as','ac'])$(k).oninput=()=>{am=20;atab()};
+$('am').onclick=()=>{am+=50;atab()};$('all').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p,null,true)};atab();
+$('reg').innerHTML='<option value="">Усі регіони</option>'+Object.entries(RG).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+$('f').onsubmit=e=>e.preventDefault();
+for(const k of['base','sc','inc','reg'])$(k).onchange=e=>{S[k]=e.target.value;render()};
+$('q').oninput=e=>{find=e.target.value;render()};
+$('goal').onchange=e=>{S.goal=e.target.value;render()};
+for(const k of FN)$(k).oninput=e=>{const v=parseFloat(e.target.value),lo=parseFloat(e.target.min);if(v>=lo){S[k]=v;render()}};
+for(const k of['tar','log'])$(k).oninput=e=>{const v=parseFloat(e.target.value);if(v>=0){const id=S.prod+cur.i;S.sel=cur.i;S.ov[id]={...S.ov[id],[k]:v};render()}};
+$('rank').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=b.dataset.i;render();$('rank').querySelector(`[data-i="${S.sel}"]`).focus()}};
+$('more').onclick=()=>{S.all=!S.all;render()};
+$('reset').onclick=()=>{S=ex(S.prod);fill();render()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Ukraine Export Navigator\n'+$('rep').innerText);$('cmsg').textContent='Скопійовано'}catch{$('cmsg').textContent='Не вдалося скопіювати: виділіть текст вручну'}};
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+window.UEN={calc,ex,PR,cost,ship,duty,load,DB,adm};
+const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

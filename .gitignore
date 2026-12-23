@@ -1,0 +1,11 @@
+# завантажені з джерел файли: великі, відновлюються скриптами
+data/cache/
+data/cache_t/
+data/law/
+all-products/data/cache/
+all-products/data/law/
+all-products/data/w_all.json
+all-products/data/check_in.json
+all-products/data/patch*.py
+__pycache__/
+*.tmp
