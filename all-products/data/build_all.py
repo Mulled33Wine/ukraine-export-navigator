@@ -56,6 +56,25 @@ for k,s in ser.items():
     E[c][i]=e;pairs+=1;dutyp+=bool(t)
 for i,(k,r) in {'TW':(8000,'EAS'),'PS':(2050,'MEA'),'GI':(3050,'ECS')}.items():
     if i in M and not M[i]['k']: M[i]['k']=k;M[i]['r']=M[i]['r'] or r
+# групи HS 2022, яких немає в BACI за HS 2017: імпорт країн з UN Comtrade (CIF, тобто вже з доставкою)
+H22="2404 8485 8524 8549 8806 8807".split();P22={}
+for c in H22:
+    s={}
+    for n,y in enumerate((2022,2023,2024)):
+        for p,o in((0,0),(804,3)):
+            for rc,v,w,_,cl in json.load(open(f"cache/h22/{y}_{c}_{p}.json")):
+                i=cc.get(str(rc))
+                if cl=="H6" and i and i not in("UA","RU","BY"): s.setdefault(i,[[0,0,0,0,0,0] for _ in range(3)])[n][o:o+3]=[v/1e3,v/1e3 if w else 0,(w or 0)/1e3]
+    uv0=[0,0]
+    for i,t3 in s.items():
+        for x in t3[1:]:
+            if x[5]>0: uv0[0]+=x[4];uv0[1]+=x[5]
+        if not any(x[0]>=50 for x in t3): continue
+        if i not in M: meta(i)
+        rep="918" if i in EU else iso_n.get(three[i]);t=T.get(("000",rep,c))
+        E[c][i]=[[0,0,0]+[round(x[0]) for x in t3],sg(med([x[1]/x[2] for x in t3 if x[2]>0])),round(t3[2][2]),[round(x[3]) for x in t3],sg(med([x[4]/x[5] for x in t3 if x[5]>=5])),list(t) if t else 0,0]
+        pairs+=1;dutyp+=bool(t)
+    P22[c]=sg(uv0[0]/uv0[1]) if uv0[1]>=5 else None
 os.makedirs(OUT+"/d",exist_ok=True)
 for ch in sorted({c[:2] for c in L}):
     open(f"{OUT}/d/{ch}.js","w",encoding="utf8").write(f'UEN_D("{ch}",'+json.dumps({c:E[c] for c in L if c[:2]==ch},separators=(",",":"))+");")
@@ -67,16 +86,18 @@ uvx=collections.defaultdict(lambda:[0,0])
 for y in(2023,2024):
     for k,x in B[y]["T"].items():
         if k[:4] in LS: uvx[k[:4]][0]+=x[4];uvx[k[:4]][1]+=x[5]
-for p in PL: a,b=uvx[p[0]];p.append(sg(a/b) if b else None);p.append([[k,round(X[k]["2024"]/1e3)] for k in sorted((k for k in X if len(k)==6 and k[:4]==p[0] and X[k].get("2024")),key=lambda k:-X[k]["2024"])[:6]])
+for p in PL: a,b=uvx[p[0]];p.append(sg(a/b) if b else P22.get(p[0]));p.append([[k,round(X[k]["2024"]/1e3)] for k in sorted((k for k in X if len(k)==6 and k[:4]==p[0] and X[k].get("2024")),key=lambda k:-X[k]["2024"])[:6]])
 rl={c:{"e":eu(c),"d":dest(c)} for c in L}
 adm=collections.Counter()
 for c in L:
     for i in E[c]:
         ks=[x[0] for x in (rl[c]["e"] if i in EU else [])+rl[c]["d"].get(i,[])]
-        adm[next((k for k in("ban","no","dbt","part","ok") if k in ks),"nv")]+=1
-cov={"hs":len(L),"min":10000,"out":sum(1 for c in X if len(c)==4 and c not in LS),"outv":round(sum(X[c].get("2024",0) for c in X if len(c)==4 and c not in LS and c!="9999")/1e3),"tot":round(sum(X[c].get("2024",0) for c in X if len(c)==4)/1e6),"st":dict(cnt),"pairs":pairs,"duty":dutyp,"dutye":sum(1 for c in L for i in E[c] if i in EU or i=="GB" or E[c][i][5] or E[c][i][6]),"quota":sum(1 for c in L for i in E[c] if i in EU),"adm":dict(adm),"cty":len(M),"rep":len(got),"none":sum(1 for c in L if not any(v[1] for v in E[c].values()))}
-json.dump(cov,open("cov.json","w"))
-open(OUT+"/products.js","w",encoding="utf8").write("window.UEN_P="+json.dumps({"p":PL,"m":M,"s":SRC,"r":rl,"mep":{k:list(v) for k,v in MEP.items()},"xd":XD,"out":{c:OUTX.get(c,0) for c in X if len(c)==4 and c not in LS and c!="9999"}|OUTX,"main":sorted(MAIN),"steel":sorted(S),"cov":cov},ensure_ascii=False,separators=(",",":"))+";")
+        adm[next((k for k in("ban","no","dbt","part","crt","ok") if k in ks),"nv")]+=1
+ne=[(c,i) for c in L for i in E[c] if i not in EU];kd=lambda c,i:{x[0] for x in rl[c]["d"].get(i,[])}
+more={"admx":sum(1 for c,i in ne if kd(c,i)&{"ban","no","dbt","part","ok"}),"cert":sum(1 for c,i in ne if any("dpss" in x[2] for x in rl[c]["d"].get(i,[]))),"gb":sum(1 for c,i in ne if i=="GB"),"qx":sum(1 for c,i in ne if "quota" in kd(c,i)),"ch":sum(1 for c,i in ne if i=="CH" and ind(c)),"usx":sum(1 for c,i in ne if i=="US" and c in USX),"ov":sum(1 for c,i in ne if c in OV.get(i,{})),"cif":len(H22)}
+cov={"hs":len(L),"min":10000,"out":sum(1 for c in X if len(c)==4 and c not in LS),"outv":round(sum(X[c].get("2024",0) for c in X if len(c)==4 and c not in LS and c!="9999")/1e3),"tot":round(sum(X[c].get("2024",0) for c in X if len(c)==4)/1e6),"st":dict(cnt),"pairs":pairs,"duty":dutyp,"dutye":sum(1 for c in L for i in E[c] if i in EU or i=="GB" or E[c][i][5] or E[c][i][6] or c in OV.get(i,{}) or(i=="CH" and ind(c))),"quota":sum(1 for c in L for i in E[c] if i in EU),"adm":dict(adm),"cty":len(M),"rep":len(got),"none":sum(1 for c in L if not any(v[1] for v in E[c].values()))}
+cov|=more;json.dump(cov,open("cov.json","w"))
+open(OUT+"/products.js","w",encoding="utf8").write("window.UEN_P="+json.dumps({"p":PL,"m":M,"s":SRC,"r":rl,"mep":{k:list(v) for k,v in MEP.items()},"xd":XD,"ov":OV,"usx":{c:v[:2]+v[4:] for c,v in USX.items() if c in LS},"cif":H22,"out":{c:OUTX.get(c,0) for c in X if len(c)==4 and c not in LS and c!="9999"}|OUTX,"main":sorted(MAIN),"steel":sorted(S),"cov":cov},ensure_ascii=False,separators=(",",":"))+";")
 sz=[os.path.getsize(f) for f in glob.glob(OUT+"/d/*.js")];print(cov,"files",len(sz),"MB",round(sum(sz)/1e6,1),"max",max(sz)//1024,"KB; products",os.path.getsize(OUT+"/products.js")//1024,"KB")
 print("без ПДВ",sum(1 for i in M if not M[i]["vat"]),"без км",[i for i in M if not M[i]["k"]])
 for c,i in(("1512","IN"),("0409","DE"),("1005","EG"),("7208","PL"),("9403","US")): print(c,i,E[c].get(i))
