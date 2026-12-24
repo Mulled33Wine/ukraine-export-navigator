@@ -82,8 +82,8 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}a{color:va
 <section class="band det"><div class="rep"><h2>Звіт про вихід на ринок</h2><div id="rep"></div><button type="button" id="copy" style="margin-top:12px">Скопіювати звіт</button> <small id="cmsg" role="status"></small></div></section>
 <section class="band"><h3>Методика, джерела та обмеження</h3>
 <p><b>Торгівля.</b> <a href="https://comtradeplus.un.org/">UN Comtrade</a>, 2020–2025: усі країни, що звітують про імпорт. Росію та Білорусь вилучено. Конкуренти показані за 2024 рік для найбільших ринків.</p>
-<p><b>Ціна.</b> За замовчуванням це фактична імпортна вартість українського товару на ринку (медіана трьох останніх доступних років, від 20 т). Де таких поставок немає, береться середня ціна з типовою для українського товару знижкою.</p>
-<p><b>Мито.</b> <a href="https://wits.worldbank.org/">WITS / UNCTAD TRAINS</a>, здебільшого 2020–2022, для кількох країн старіше: загальна ставка та преференція для України, якщо країна про неї звітує. Для груп товарів узято один типовий код. Пізніші зміни, зокрема додаткові мита США, не враховано.</p>
+<p><b>Ціна.</b> За замовчуванням це фактична імпортна вартість українського товару на ринку (медіана трьох останніх доступних років, від 20 т). Де таких поставок немає, береться середня ціна з типовою для українського товару знижкою. Імпортна вартість уже містить доставку, але не мито. Тому мито додано до ціни для покупця й віднято з виручки: звичайне мито ваш прибуток не зменшує, а вище за звичайне зменшує. Канада, Бермуди, Мексика й ПАР подають імпорт без доставки, для них її додано за моделлю. Вважається, що конкуренти платять таке саме мито.</p>
+<p><b>Мито.</b> <a href="https://wits.worldbank.org/">WITS / UNCTAD TRAINS</a>, здебільшого 2020–2022, для кількох країн старіше: загальна ставка та преференція для України, якщо країна про неї звітує. Для груп товарів узято один типовий код. Пізніші зміни, зокрема додаткові мита США, не враховано. Виняток: мито Індії на рафіновану соняшникову олію взято за <a href="https://globoilindia.com/intelligence/india-edible-oil-import-duty-cut-11-percent-september-2026">даними GLOBOIL</a> за вересень 2026 року.</p>
 <p><b>Квоти.</b> Перевірено лише для ЄС: <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2199/oj">Регламент (ЄС) 2025/2199</a>. Квоти інших країн не перевірено.</p>
 <p><b>ПДВ.</b> Стандартні ставки: <a href="https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates">PwC</a>. Знижені: <a href="https://taxfoundation.org/data/all/eu/value-added-tax-vat-rates-europe/">Tax Foundation</a> і <a href="https://trykintsugi.com/vat-rates">Kintsugi</a>. Чи підпадає ваш товар під знижену ставку, треба перевірити.</p>
 <p><b>Мінімальні експортні ціни.</b> <a href="https://minagro.gov.ua/storage/app/uploads/public/6b1/aa9/75b/6b1aa975b1432386937366.pdf">Наказ Мінагрополітики № 286 від 10.12.2026</a>, діє на грудень 2026 року, оновлюється щомісяця.</p>
@@ -111,9 +111,11 @@ const RF={FI:1.9,EE:1.6,LV:1.5,SE:1.6,NO:1.5,GB:1.3,IE:1.4,GE:2,AM:2,AZ:2.2,KZ:2
 function ship(i,p,sc){const M=X.m[i],k=M.k||8000,road=M.r==="ECS"&&!SEA.has(i),z=p==="0811"?1.35:1,D=road?k*(RF[i]||1.3):Math.max(2500,k*1.6);
  const a=road?150+1.3*D:1600+.12*D,b=road?600+2.6*D:4700+.38*D,c=(sc==="min"?a:sc==="max"?b:(a+b)/2)*z,d=road?[D/700+1,D/450+5]:[D/800+10,D/450+25];
  return{road,D,c,kg:c/PR[p][3]/1000,days:sc==="min"?d[0]:sc==="max"?d[1]:(d[0]+d[1])/2}}
+const FOB=new Set(['CA','BM','MX','ZA']); // подають імпорт без доставки (FOB), решта з доставкою (CIF)
 function duty(i,p,e,sc){ // [ставка, пояснення, надійність]
  const hid=e.t&&(e.t[0]==null||(e.t[2]>0&&!e.t[0])),m=hid?null:e.t?.[0],y=e.t?e.t[1]:2021,sp=e.t&&e.t[2]>0;
  if(EU.has(i)&&QT[p]){if(sc==="max")return[m??20,m==null?"поза квотою, припущення":`поза квотою, загальна ставка ${y} рік`,m!=null&&!sp];return[0,"у межах квоти ЄС для України",true]}
+ if(i==="IN"&&p==="151219")return[24.75,"рафінована соняшникова олія, разом зі зборами, з 24.09.2026",true];
  if(i==="AE"&&sc!=="max")return[0,"угода CEPA діє з 1 липня 2026 року; 97% експорту без мита, перевірте свій код",false];
  if(e.p&&!(hid&&e.p[1]))return[sc==="max"&&m!=null?m:e.p[0],sc==="max"&&m!=null?"загальна ставка, якщо не підтвердити походження":"преференція для України за даними WITS",!e.p[1]];
  if(m!=null)return[m,`загальна ставка за ${y} рік`+(sp?"; частина ставок у сумі за кг, а не у відсотках":""),!sp];
@@ -135,10 +137,10 @@ function fc(v){ // приглушений лог-тренд: останнє зн
  return{last:L[1],yi:L[0],cagr:Math.exp(m)-1,sd,out}}
 function cost(r,s,sc){ // гроші на кілограм для одного сценарію
  const o=s.ov[s.prod+r.i]||{},L=ship(r.i,s.prod,sc),T=duty(r.i,s.prod,r.e,sc),tar=o.tar??T[0],log=o.log??L.kg,q={L,T,tar,log};
- q.sell=r.p*s.pos/100;q.con=s.inc==='DDP'?q.sell:q.sell/(1+tar/100);
+ q.sell=(r.p+r.fr)*(1+Math.min(r.t0,tar)/100)*s.pos/100;q.con=s.inc==='DDP'?q.sell:q.sell/(1+tar/100);
  const inc=s.inc==='DDP'?'DDP':L.road?'DAP':'CIF',f=MEP[s.prod]?.[inc];q.f0=f;q.inc=inc;
- if(f&&q.con<f){q.up=q.sell;q.con=f;q.sell=s.inc==='DDP'?f:f*(1+tar/100)}
- q.duty=q.sell-q.sell/(1+tar/100);q.unit=q.sell-q.duty-log-s.cost;q.mar=q.unit/q.sell;return q}
+ if(f&&q.con<f){q.up=q.con;q.con=f;q.sell=s.inc==='DDP'?f:f*(1+tar/100)}
+ q.duty=q.sell-q.sell/(1+tar/100);q.unit=q.sell-q.duty-log-s.cost;q.mar=q.unit/(q.sell-q.duty);return q}
 function calc(s){
  const D=X.d[s.prod],rows=[];
  for(const i in D){const e=D[i],uv=e.v.map((v,k)=>v>0&&e.w[k]>0?v/e.w[k]:0).filter(Boolean).slice(-3);
@@ -147,8 +149,8 @@ function calc(s){
  const typ=med(rows.filter(r=>r.big).map(r=>r.raw)),qq=rows.filter(r=>r.uap&&r.big).map(r=>r.uap/r.raw),disc=qq.length?Math.min(1,med(qq)):1;
  for(const r of rows){const e=r.e;
   r.f=fc(e.v);r.disc=disc;r.p=Math.min(s.base==='avg'?r.raw:r.uap??r.raw*disc,1.8*typ);r.odd=r.raw>1.8*typ||r.raw<.5*typ;
-  Object.assign(r,cost(r,s,s.sc));
-  r.dear=r.up!=null&&r.sell>r.raw*1.1;
+  r.t0=duty(r.i,s.prod,e,'base')[0];r.fr=FOB.has(r.i)?ship(r.i,s.prod,'base').kg:0;Object.assign(r,cost(r,s,s.sc));
+  r.dear=r.up!=null&&r.con>(r.raw+r.fr)*1.1;
   const li=r.f.yi,wl=(e.w[li]>0?e.w[li]:e.v[li]/r.raw)*1000,V=r.M.vat;r.vat=V?V[1]:null;r.vkg=r.sell*(r.vat||0)/100;
   const lim={'потужність':s.cap*1000,'місткість ринку':wl*.01,'обігові кошти':Math.max(0,s.bud-s.fix)*365/(s.days+r.L.days)/(s.cost+r.log+(s.inc==='DDP'?r.duty+r.vkg:0))};
   r.lim=Object.keys(lim).reduce((a,b)=>lim[b]<lim[a]?b:a);r.vol=lim[r.lim];r.profit=r.vol*r.unit;r.ua=e.u?e.u[li]/e.v[li]:0;
@@ -178,8 +180,8 @@ function render(){
   $('cnote').textContent=`Частки імпорту за 2024 рік. ${e.h>.25?'Ринок сконцентрований: кілька постачальників тримають більшість.':e.h>.15?'Помірна концентрація постачальників.':'Постачальників багато, домінування немає.'}`;
   $('comp').innerHTML=e.c.map(c=>row(nm(c[0])+(c[2]?` <small>$${n(c[1]/c[2],2)}/кг</small>`:''),c[1]/ct/mx*100,pc(c[1]/ct,1),c[0]==='UA'?'ua':'')).join('')+(has?'':row('Україна',(e.u?.[4]||0)/e.v[4]/mx*100||0,e.v[4]?pc((e.u?.[4]||0)/e.v[4],1):'–','ua'))}
  else{$('cnote').textContent='Частки країн-конкурентів для цього товару й ринку ще не завантажено. Відома лише частка України.';$('comp').innerHTML=row('Україна',r.ua*100,pc(r.ua,1),'ua')}
- $('pnote').textContent=`Середня імпортна ціна $${n(r.raw,2)}/кг, ${r.uap?`українські поставки $${n(r.uap,2)}/кг`:'помітних українських поставок немає'}. У розрахунку ваша ціна $${n(r.sell,2)}/кг.`+(!r.uap&&S.base==='ua'&&r.disc<1?` Застосовано типову для українського товару знижку ${pc(1-r.disc)}.`:'')+(r.odd?' Ціна помітно відрізняється від інших ринків: перевірте її на реальних пропозиціях.':'');
- $('wf').innerHTML=[['Ваша ціна',r.sell],['Мито '+n(r.tar,1)+'%',-r.duty],['Доставка',-r.log],['Собівартість',-S.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,S.cost)*100,(q[1]<0?'−':'')+'$'+n(Math.abs(q[1]),2))).join('')+row(r.unit>0?'Прибуток':'Збиток',Math.abs(r.unit)/Math.max(r.sell,S.cost)*100,(r.unit<0?'−':'')+'$'+n(Math.abs(r.unit),2),'ua');
+ $('pnote').textContent=`Середня імпортна ціна $${n(r.raw,2)}/кг, ${r.uap?`українські поставки $${n(r.uap,2)}/кг`:'помітних українських поставок немає'}. Для покупця ваш товар із митом коштує $${n(r.sell,2)}/кг.`+(!r.uap&&S.base==='ua'&&r.disc<1?` Застосовано типову для українського товару знижку ${pc(1-r.disc)}.`:'')+(r.odd?' Ціна помітно відрізняється від інших ринків: перевірте її на реальних пропозиціях.':'');
+ $('wf').innerHTML=[['Ціна для покупця',r.sell],['Мито '+n(r.tar,1)+'%',-r.duty],['Доставка',-r.log],['Собівартість',-S.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,S.cost)*100,(q[1]<0?'−':'')+'$'+n(Math.abs(q[1]),2))).join('')+row(r.unit>0?'Прибуток':'Збиток',Math.abs(r.unit)/Math.max(r.sell,S.cost)*100,(r.unit<0?'−':'')+'$'+n(Math.abs(r.unit),2),'ua');
  for(const k of['tar','log'])if(document.activeElement!==$(k))$(k).value=Math.round(r[k]*100)/100;
  $('tnote').textContent='Впишіть ставку митного брокера або перевізника, і рейтинг перерахується.';extra(r);
  $('risk').innerHTML=r.rk.map(q=>row(q[0],q[1]*100,n(q[1]*100))).join('')+row('<strong>Загальний ризик</strong>',r.risk*100,n(r.risk*100),'ua');
@@ -188,7 +190,7 @@ function render(){
  const be=(S.cost+r.log)*(1+r.tar/100),qa=cost(r,S,'min'),qb=cost(r,S,'max');
  $('rep').innerHTML=`<p style="margin-top:14px">${PR[S.prod][0]} (HS ${S.prod}), ринок: ${nm(r.i)}. Бал ${n(r.score)} зі 100, місце ${R.indexOf(r)+1} з ${R.length}.</p>
 <h3>Висновок</h3><p>${r.unit<=0?'За поточних умов продаж збитковий. Виходити на цей ринок варто лише з вищою ціною або нижчими витратами.':r.score>=60?'Ринок підходить для пріоритетної перевірки: шукайте перших покупців.':'Ринок можливий, але спершу перевірте слабкі місця нижче.'}</p>
-<h3>Ключові цифри</h3><ul><li>Імпорт країни: ${usd(r.f.last*K)} (${ly}); прогноз на ${ly+1}: ${usd(r.f.out[0][0]*K)}, діапазон ${usd(r.f.out[0][1]*K)} – ${usd(r.f.out[0][2]*K)}.</li><li>Частка України: ${pc(r.ua,1)}.</li><li>Ціна беззбитковості: $${n(be,2)}/кг проти вашої $${n(r.sell,2)}/кг.</li><li>Обсяг ${n(r.vol/1000,1)} т на рік, виторг ${usd(r.vol*r.sell)}, прибуток до податків ${usd(r.profit)}, якщо продати весь обсяг</li><li>Прибуток на кілограм: від $${n(qb.unit,2)} за найвищих витрат до $${n(qa.unit,2)} за найнижчих.</li><li>Мито ${n(r.tar,1)}%: ${r.T[1]}.</li><li>ПДВ при імпорті: ${vt(r)}.</li>${MEP[S.prod]?`<li>Мінімальна експортна ціна (${r.inc}, грудень 2026): $${n(r.f0,3)}/кг.</li>`:''}<li>Головний ризик: ${top[0].toLowerCase()}.</li></ul>
+<h3>Ключові цифри</h3><ul><li>Імпорт країни: ${usd(r.f.last*K)} (${ly}); прогноз на ${ly+1}: ${usd(r.f.out[0][0]*K)}, діапазон ${usd(r.f.out[0][1]*K)} – ${usd(r.f.out[0][2]*K)}.</li><li>Частка України: ${pc(r.ua,1)}.</li><li>Ціна беззбитковості: $${n(be,2)}/кг проти $${n(r.sell,2)}/кг у розрахунку.</li><li>Обсяг ${n(r.vol/1000,1)} т на рік, виторг ${usd(r.vol*r.sell)}, прибуток до податків ${usd(r.profit)}, якщо продати весь обсяг</li><li>Прибуток на кілограм: від $${n(qb.unit,2)} за найвищих витрат до $${n(qa.unit,2)} за найнижчих.</li><li>Мито ${n(r.tar,1)}%: ${r.T[1]}.</li><li>ПДВ при імпорті: ${vt(r)}.</li>${MEP[S.prod]?`<li>Мінімальна експортна ціна (${r.inc}, грудень 2026): $${n(r.f0,3)}/кг.</li>`:''}<li>Головний ризик: ${top[0].toLowerCase()}.</li></ul>
 <h3>Що зробити далі</h3><ul><li>Підтвердити мито й квоту для повного коду товару та отримати сертифікат походження (EUR.1 або декларацію), якщо є преференція.</li><li>Отримати письмове підтвердження допуску товару від покупця або органу країни.</li><li>З'ясувати вимоги до сертифікації, маркування й пакування.</li><li>Отримати дві-три реальні пропозиції перевізників і замінити ними $${n(r.log,2)}/кг.</li><li>Запитати ціну в п'яти імпортерів і порівняти з $${n(r.sell,2)}/кг.</li>${r.lim==='обігові кошти'?'<li>Обсяг стримують обігові кошти: розгляньте передоплату або експортне кредитування.</li>':''}${alt?`<li>Паралельно розглянути: ${alt}.</li>`:''}</ul>`;
  try{localStorage.setItem('uen3',JSON.stringify(S))}catch{}
  window.claude?.hot?.snapshot?.(()=>S)}
