@@ -8,15 +8,12 @@ def cut(a,b,new):
     global s
     i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
 R('<title>Ukraine Export Navigator</title>','<title>Ukraine Export Navigator: усі товари</title>')
-cut('<meta name="claude:search"','<meta name="viewport"','<meta name="claude:search" content="Ukraine Export Navigator, all products: an export market selection tool in Ukrainian. Search 972 four-digit HS product groups exported from Ukraine by name or code, see export bans, licences, duties and minimum prices with sources, then rank up to 220 markets by demand, tariff, VAT, EU quota, delivery cost and margin. White page with deep teal input panel, bar charts and a full product status table. Also: UKTZED export status, landed cost calculator.">\n')
-R('</style>','''#pl{list-style:none;margin:4px 0 0;padding:0;max-height:320px;overflow:auto;background:var(--bg);border-radius:4px}#pl button{border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);text-align:left;font-weight:400;font-size:14px;padding:8px 12px;line-height:1.35}
-#pl p{margin:0;padding:10px 12px;color:var(--mut)}
-.st{display:inline-block;padding:2px 8px;border:1px solid currentColor;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap}.st.ban,.st.no{color:var(--acc)}.st.ok,.st.part,.st.res{color:var(--teal)}.st.nv{color:var(--mut)}
+cut('<meta name="claude:search"','<meta name="viewport"','<meta name="claude:search" content="Ukraine Export Navigator, all products: an export market selection tool in Ukrainian. A window with suggestions opens first: search 972 four-digit HS product groups exported from Ukraine by name, code or category, see export bans, licences, duties and minimum prices with sources, then rank up to 220 markets by demand, tariff, VAT, EU quota, delivery cost and margin. White page with deep teal input panel, bar charts and a full product status table. Also: UKTZED export status, landed cost calculator.">\n')
+R('</style>','''.st{display:inline-block;padding:2px 8px;border:1px solid currentColor;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap}.st.ban,.st.no{color:var(--acc)}.st.ok,.st.part,.st.res{color:var(--teal)}.st.nv{color:var(--mut)}
 #rank small{display:block;font-size:13px;font-weight:400}#rank button{padding-block:6px}
 .src{font-size:13px;color:var(--mut)}#all td:nth-child(2),#all th:nth-child(2){text-align:left}#all td button{border:0;padding:0;text-align:left;font-weight:400;line-height:1.3}
 .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;max-width:820px}@media(max-width:620px){.fl{grid-template-columns:minmax(0,1fr)}#all th:nth-child(3),#all td:nth-child(3){display:none}#all .st{white-space:normal;text-align:left}#all th,#all td{padding-inline:4px}}
 </style>''')
-R('<label>Товар (код УКТЗЕД / HS)<select id="prod"></select></label>','<label>Товар: назва або код УКТЗЕД<input id="pq" type="search" placeholder="Наприклад, мед або 0409"></label><ul id="pl" hidden></ul><p id="pcur"></p>')
 R('min="0.01" step="0.01" inputmode="decimal"></label>\n<label>Потужність','min="0.0001" step="any" inputmode="decimal"></label>\n<label>Потужність')
 R('min="1" step="1" inputmode="numeric"></label>\n<label>Бюджет','min="0.001" step="any" inputmode="decimal"></label>\n<label>Бюджет')
 R('<label>Орієнтир ціни<select','<label>Вантаж у фурі чи контейнері, т<input id="load" type="number" min="0.05" max="30" step="any" inputmode="decimal"></label>\n<label>Орієнтир ціни<select')
@@ -108,7 +105,7 @@ R('<text x="${L}" y="${y(mx*q)-5}">','<text x="0" y="${y(mx*q)+5}">')
 R("k==0?'start':k==N","k==N")
 # render
 cut("function render(){"," const F=R.filter(",'''function render(){
- const P=PR[S.prod];$('pcur').innerHTML=`Обрано: <b>${P.n}</b>, код ${S.prod}`;prod();
+ const P=PR[S.prod];prod();
  if(!DB[S.prod]){$('head').textContent='Завантажую дані ринків…';return}
  R=calc(S);for(const q of document.querySelectorAll('.mk'))q.hidden=!R.length;if(!R.length){cur=null;$('head').textContent='Для цього товару немає даних про ринки';$('sub').textContent=S.prod==='2716'?'Для електроенергії світова база торгівлі не має даних про вагу, тому ціну за кілограм порахувати не можна. Правила вивезення наведено нижче.':'У зібраних даних торгівлі цієї групи немає. Правила вивезення наведено нижче.';$('rank').innerHTML='';$('more').hidden=true;return}
  cur=R.find(r=>r.i===S.sel)||R[0];const b=R[0],okk=r=>r.unit>0&&r.cap===100,good=R.filter(okk).length;
@@ -171,7 +168,6 @@ R("if(p==='0811')l.push(c.includes('A')","if(COLD.has(p))l.push(c.includes('A')"
 R("if(r.L.road){l.push","if(r.L.mode==='bulk')l.push('<b>Море навалом або наливом</b>: чартер і коносамент. Застосовне право, демередж і відповідальність визначає договір чартеру.','До порту вантаж іде залізницею або фурою за внутрішніми правилами.');\n else if(r.L.road){l.push")
 # controls
 R("const FN=['cost','cap','bud','fix','pos','days'];","const FN=['cost','cap','load','bud','fix','pos','days'];")
-R("function fill(){$('prod').value=S.prod;$","function fill(){$")
 cut("function start(d){","$('reg').innerHTML=",'''window.UEN_D=(c,o)=>{Object.assign(DB,o);LC[c]?.()};
 const LC={},LP={};
 function load(c){return LP[c]??=new Promise((ok,no)=>{LC[c]=ok;const e=document.createElement('script');e.src=`d/${c}.js`;e.onerror=()=>{delete LP[c];no()};document.head.append(e)})}
@@ -188,7 +184,9 @@ function prod(){const P=PR[S.prod],p=S.prod;$('pname').textContent=`${P.n}, ко
 const norm=x=>x.toLowerCase().replace(/[’`ʼ]/g,"'"),hit=(q)=>{q=norm(q).trim();if(!q)return G.p;const d=q.replace(/[\\s.]/g,'');if(/^\\d+$/.test(d))return G.p.filter(p=>d.length>=4?p[0]===d.slice(0,4):p[0].startsWith(d));const w=q.split(/\\s+/).map(x=>x.length>5?x.slice(0,-1):x);return G.p.filter(p=>w.every(x=>norm(p[1]).includes(x)))};
 const byx=a=>[...a].sort((x,y)=>y[2][2]-x[2][2]);
 const outm=q=>{const d=q.replace(/[\\s.]/g,''),t=norm(q).trim(),k=/^\\d{4,}$/.test(d)?d.slice(0,4):Object.keys(G.out).find(c=>G.out[c]&&t.length>2&&norm(G.out[c][3]).includes(t));if(!(k in G.out))return '';const o=G.out[k];return o?`<li><p><b>${k} ${o[0]}: заборонено.</b> ${o[1]}${srcs(o[2])}</p></li>`:`<li><p>Код ${k}: у 2024 році експорт з України був меншим за $10 000 або його не було, тому групу не розраховано й не перевірено.</p></li>`};
-function plist(){const q=$('pq').value,a=q.trim()?byx(hit(q)):[];$('pl').hidden=!q.trim();$('pl').innerHTML=a.length?(/\\d/.test(q)?'':outm(q))+a.slice(0,30).map(p=>`<li><button type="button" data-p="${p[0]}">${p[0]} ${p[1]}<br><small>${SN[p[3]]}</small></button></li>`).join(''):outm(q)||'<li><p>Нічого не знайдено. Спробуйте коротше слово або перші чотири цифри коду. Групи з експортом до $10 000 у 2024 році не включено.</p></li>'}
+const pnm=p=>PR[p].n,CATS=[['','Усі'],['01-24','Продукти й напої'],['25-27','Мінерали й паливо'],['28-40','Хімія, ліки, пластик'],['41-49','Дерево, папір, шкіра'],['50-67','Одяг і взуття'],['68-71','Кераміка й скло'],['72-83','Метали'],['84-93','Техніка й транспорт'],['94-97','Меблі та інше']];
+function items(q,c){const [lo,hi]=c.split('-'),all=byx(hit(q)).filter(p=>(!c||p[0].slice(0,2)>=lo&&p[0].slice(0,2)<=hi)&&(q.trim()||p[3]!=='ban')),a=all.slice(0,q.trim()||c?40:20).map(p=>[p[0],p[1],p[0],SN[p[3]]+' · експорт '+usd(p[2][2]*1e3)]);a.total=all.length;if(q.trim()&&!(/\\d/.test(q)&&a.length))a.pre=outm(q);return a}
+const none=()=>'<li><p>Спробуйте коротше слово, перші чотири цифри коду або категорію «Усі». Груп з експортом до $10 000 у 2024 році тут немає.</p></li>';
 let am=20;
 function atab(){const a=byx(hit($('aq').value)).filter(p=>(!$('as').value||p[3]===$('as').value)&&(!$('ac').value||p[0].startsWith($('ac').value)));
  $('all').innerHTML=a.length?'<table><tr><th>Код</th><th>Товар</th><th>Експорт 2024</th><th>Вивезення</th></tr>'+a.slice(0,am).map(p=>`<tr><td>${p[0]}</td><td><button type="button" data-p="${p[0]}">${p[1]}</button></td><td>${usd(p[2][2]*1e3)}</td><td><span class="st ${p[3]}">${SN[p[3]]}</span></td></tr>`).join('')+'</table>':'<p>За цими умовами товарів немає.</p>';
@@ -204,15 +202,12 @@ function atab(){const a=byx(hit($('aq').value)).filter(p=>(!$('as').value||p[3]=
  `Ще для ${n(a.crt)} пар поза ЄС відомо лише, що з країною погоджено форму ветеринарного сертифіката. Це не дозвіл на ввезення.`,
  'Технічні стандарти, санкційні списки покупців і податки, крім ПДВ, не перевірено для жодної країни.'].map(x=>`<li>${x}</li>`).join('')+'</ul>'}
 function start(d){let o=d&&d.prod?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('uen4'))}catch{}
- if(o&&PR[o.prod])pick(o.prod,o);else pick('0409')}
+ if(o&&PR[o.prod])pick(o.prod,o);else pick('0409');if(!(d&&d.prod))ask(!!(o&&PR[o.prod]))}
 $('as').innerHTML='<option value="">Усі статуси</option>'+Object.entries(SN).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 $('ac').innerHTML='<option value="">Усі розділи</option>'+[...new Set(G.p.map(p=>p[0].slice(0,2)))].map(c=>`<option>${c}</option>`).join('');
-$('pq').oninput=plist;$('pq').onkeydown=e=>{const b=$('pl').querySelector('button');if(e.key==='Enter'&&b)b.click();if(e.key==='Escape'){$('pq').value='';plist()}};
-$('pl').onclick=e=>{const b=e.target.closest('button');if(b){$('pq').value='';plist();pick(b.dataset.p);$('pq').focus()}};
 for(const k of['aq','as','ac'])$(k).oninput=()=>{am=20;atab()};
 $('am').onclick=()=>{am+=50;atab()};$('all').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p,null,true)};atab();
 ''')
-cut("$('prod').onchange=","for(const k of['base'","")
 R("window.UEN={calc,ex,PR,cost,ship,duty};","window.UEN={calc,ex,PR,cost,ship,duty,load,DB,adm};")
 R("const s=$('ch'),w=","const s=$('ch');if(!r0())return;const w=")
 R("function draw(){","const r0=()=>cur&&S&&DB[S.prod];\nfunction draw(){")

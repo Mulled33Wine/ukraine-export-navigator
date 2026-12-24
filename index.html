@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Ukraine Export Navigator</title>
-<meta name="claude:search" content="Ukraine Export Navigator: an export market selection tool in Ukrainian. A producer picks a product, enters unit cost, capacity and budget, and gets about 170 countries ranked, with demand forecast, competitors, import duties, EU quotas, VAT, minimum export prices, low and high delivery cost, transport conventions and a market entry report. White page with deep teal input panel and bar charts. Also: export calculator, landed cost.">
+<meta name="claude:search" content="Ukraine Export Navigator: an export market selection tool in Ukrainian. A producer picks a product in a window with suggestions that opens first, enters unit cost, capacity and budget, and gets about 170 countries ranked, with demand forecast, competitors, import duties, EU quotas, VAT, minimum export prices, low and high delivery cost, transport conventions and a market entry report. White page with deep teal input panel and bar charts. Also: export calculator, landed cost.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
 <style>
@@ -45,12 +45,20 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;
 summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}a{color:var(--teal)}
 @media(max-width:860px){.top,.g{grid-template-columns:minmax(0,1fr)}form{padding-inline:16px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#rank button{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 1.8em 5.4em;gap:8px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em}}
+#popen{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px;padding:8px 12px;background:#fff;color:#0b5d63;border-color:#fff;text-align:left;font-size:16px;line-height:1.3}#popen small{color:inherit;flex:none;text-decoration:underline}
+dialog{width:min(660px,calc(100vw - 24px));height:min(720px,calc(100dvh - 24px));padding:24px;border:0;border-radius:8px;background:var(--bg);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0009}
+dialog h2{font-size:clamp(26px,4vw,34px);outline:none}.pdt{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}#pdx{flex:none;width:44px;padding:0;font-size:24px;line-height:1}
+#pc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#pc:empty{display:none}#pc button{padding:0 12px}#pc button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+#pdn{margin:2px 0 6px}#pl{list-style:none;margin:0;padding:0;flex:1;overflow:auto;border-top:1px solid var(--line)}
+#pl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;padding:10px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);text-align:left;font-weight:400;font-size:16px;line-height:1.3}#pl button:hover{background:var(--soft)}#pl small+small{grid-column:1/-1}#pl :focus-visible{outline-offset:-3px}#pl p{margin:0;padding:12px 6px}
+#pgo{margin-top:14px;flex:none}
+@media(max-width:520px){dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:16px;border-radius:0}#pc{flex-wrap:nowrap;overflow-x:auto;flex:none;padding:4px}#pc button{flex:none}}
 </style></head><body>
 <div class="top">
 <form id="f" autocomplete="off">
 <h1>Ukraine Export Navigator</h1>
 <p>На який ринок виходити саме вашому підприємству. Значення нижче є прикладом, замініть їх своїми.</p>
-<label>Товар (код УКТЗЕД / HS)<select id="prod"></select></label>
+<label for="popen" style="margin:0">Товар</label><button type="button" id="popen" aria-haspopup="dialog"><span id="pnow"></span><small>Змінити</small></button>
 <div class="two">
 <label>Собівартість, $/кг<input id="cost" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
 <label>Потужність на експорт, т/рік<input id="cap" type="number" min="1" step="1" inputmode="numeric"></label>
@@ -91,6 +99,9 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}a{color:va
 <p><b>Конвенції.</b> Учасники CMR, TIR, ATP: <a href="https://treaties.un.org/">реєстр договорів ООН</a>. Монреальська конвенція: перелік із Вікіпедії.</p>
 <p>Прогноз орієнтовний: лише шість річних точок. Це тестова версія, а не юридична чи фінансова порада.</p></section>
 <div id="tip"></div>
+<dialog id="pd" aria-labelledby="pdh"><div class="pdt"><h2 id="pdh" tabindex="-1">Який товар ви експортуєте?</h2><button type="button" id="pdx" aria-label="Закрити вікно">×</button></div>
+<label>Назва або код УКТЗЕД<input id="pq" type="search" autocomplete="off" placeholder="Наприклад, мед або 0409"></label>
+<div id="pc" role="group" aria-label="Категорії"></div><p id="pdn" class="mut" role="status"></p><ul id="pl"></ul><button type="button" id="pgo"></button></dialog>
 <script src="data.js"></script>
 <script>
 {
@@ -244,15 +255,33 @@ function extra(r){
  l.push(`<b>Інкотермс 2020</b>: у розрахунку ${r.inc}. Умова визначає, хто платить за доставку й мито та коли переходить ризик, але не замінює договір.`);
  $('law').innerHTML='<ul>'+l.map(x=>`<li>${x}</li>`).join('')+'</ul>'}
 const FN=['cost','cap','bud','fix','pos','days'];
-function fill(){$('prod').value=S.prod;$('goal').value=S.goal;for(const k of['base','sc','inc','reg'])$(k).value=S[k];for(const k of FN)$(k).value=S[k]}
+function fill(){$('pnow').textContent=pnm(S.prod)+' · '+S.prod;$('goal').value=S.goal;for(const k of['base','sc','inc','reg'])$(k).value=S[k];for(const k of FN)$(k).value=S[k]}
 function start(d){
  let o=d&&d.prod?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('uen3'))}catch{}
  if(o&&PR[o.prod])S={...ex(o.prod),...o};
- fill();render()}
-$('prod').innerHTML=Object.entries(PR).map(([k,v])=>`<option value="${k}">${v[0]} · ${k}</option>`).join('');
+ fill();render();if(!(d&&d.prod))ask(!!(o&&PR[o.prod]))}
+const pnm=p=>PR[p][0],CATS=[];
+function pick(p){S={...S,prod:p,cost:PR[p][1],cap:PR[p][2],sel:null};fill();render()}
+const norm=x=>x.toLowerCase().replace(/[’`ʼ]/g,"'");
+// пропозиції: [код, назва, примітка праворуч, примітка внизу]
+function items(q){q=norm(q).trim();const d=q.replace(/[\s.]/g,''),w=q.split(/\s+/).map(x=>x.length>5?x.slice(0,-1):x);
+ return Object.keys(PR).filter(k=>!q||(/^\d+$/.test(d)?k.startsWith(d)||d.startsWith(k):w.every(x=>norm(PR[k][0]).includes(x)))).map(k=>[k,PR[k][0],k,''])}
+const none=()=>'<li><p>У цій версії такого товару немає, тут 12 прикладів. Пошукайте його серед <a href="https://mulled33wine.github.io/ukraine-export-navigator/all-products/">972 товарних груп</a>.</p></li>';
 $('reg').innerHTML='<option value="">Усі регіони</option>'+Object.entries(RG).map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 $('f').onsubmit=e=>e.preventDefault();
-$('prod').onchange=e=>{const p=e.target.value;S={...S,prod:p,cost:PR[p][1],cap:PR[p][2],sel:null};fill();render()};
+// вікно вибору товару
+let cat='';
+function plist(){const q=$('pq').value,a=items(q,cat),e=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+ $('pc').innerHTML=CATS.map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');
+ $('pdn').textContent=a.length?(q.trim()?'Знайдено за вашим запитом':'Пропозиції')+(a.total>a.length?`: перші ${a.length} з ${a.total}`:`: ${a.length}`):'Нічого не знайдено';
+ $('pl').innerHTML=(a.pre||'')+a.map(x=>`<li><button type="button" data-p="${x[0]}"><span>${e(x[1])}</span><small>${x[2]}</small>${x[3]?`<small>${x[3]}</small>`:''}</button></li>`).join('')||none();$('pl').scrollTop=0}
+function ask(saved){$('pq').value='';cat='';plist();$('pgo').textContent=(saved?'Продовжити: ':'Подивитися приклад: ')+pnm(S.prod);$('pd').showModal();(matchMedia('(hover:hover)').matches?$('pq'):$('pdh')).focus()}
+$('popen').onclick=()=>ask(true);$('pdx').onclick=$('pgo').onclick=()=>$('pd').close();
+$('pd').onclick=e=>{if(e.target===$('pd'))$('pd').close()};
+$('pq').oninput=plist;$('pq').onkeydown=e=>{const b=$('pl').querySelector('button');if(e.key==='Enter'&&b&&$('pq').value.trim())b.click();if(e.key==='ArrowDown'&&b){e.preventDefault();b.focus()}};
+$('pl').onkeydown=e=>{const k={ArrowDown:'nextElementSibling',ArrowUp:'previousElementSibling'}[e.key];if(!k)return;e.preventDefault();const b=e.target.closest('li')?.[k]?.querySelector('button');if(b)b.focus();else if(e.key==='ArrowUp')$('pq').focus()};
+$('pc').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;plist();$('pc').querySelector(`[data-c="${cat}"]`).focus()}};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(b){$('pd').close();pick(b.dataset.p)}};
 for(const k of['base','sc','inc','reg'])$(k).onchange=e=>{S[k]=e.target.value;render()};
 $('q').oninput=e=>{find=e.target.value;render()};
 $('goal').onchange=e=>{S.goal=e.target.value;render()};
