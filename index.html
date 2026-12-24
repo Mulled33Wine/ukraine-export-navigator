@@ -45,7 +45,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;
 summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}a{color:var(--teal)}
 @media(max-width:860px){.top,.g{grid-template-columns:minmax(0,1fr)}form{padding-inline:16px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#rank button{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 1.8em 5.4em;gap:8px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em}}
-.big{font-size:19px;margin:14px 0 28px}.atk .two{align-items:end}.inv{margin:0 0 16px}.inv b{display:block}.inv.ans{background:var(--soft);padding:14px 16px;border-radius:4px}.atk td.neg{color:var(--acc)}#popen{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px;padding:8px 12px;background:#fff;color:#0b5d63;border-color:#fff;text-align:left;font-size:16px;line-height:1.3}#popen small{color:inherit;flex:none;text-decoration:underline}
+.big{font-size:19px;margin:14px 0 28px}.atk .two{align-items:end}sup{line-height:0;font:500 13px/0 Inter,sans-serif}sup a{padding:4px 2px;text-decoration:none}sup a:hover{text-decoration:underline}#src ol{margin:0;padding-left:28px;max-width:78ch}#src li{margin-bottom:8px;padding:2px 6px;scroll-margin-top:20px}#src li:target{background:var(--soft);outline:2px solid var(--teal);border-radius:4px}.inv{margin:0 0 16px}.inv b{display:block}.inv.ans{background:var(--soft);padding:14px 16px;border-radius:4px}.atk td.neg{color:var(--acc)}#popen{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px;padding:8px 12px;background:#fff;color:#0b5d63;border-color:#fff;text-align:left;font-size:16px;line-height:1.3}#popen small{color:inherit;flex:none;text-decoration:underline}
 dialog{width:min(660px,calc(100vw - 24px));height:min(720px,calc(100dvh - 24px));padding:24px;border:0;border-radius:8px;background:var(--bg);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0009}
 dialog h2{font-size:clamp(26px,4vw,34px);outline:none}.pdt{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}#pdx{flex:none;width:44px;padding:0;font-size:24px;line-height:1}
 #pc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#pc:empty{display:none}#pc button{padding:0 12px}#pc button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
@@ -74,13 +74,13 @@ dialog h2{font-size:clamp(26px,4vw,34px);outline:none}.pdt{display:flex;justify-
 <label>Що для вас важливіше<select id="goal"><option value="bal">Баланс</option><option value="prof">Рентабельність</option><option value="safe">Мінімальний ризик</option><option value="grow">Масштабування</option></select></label>
 <button type="button" id="reset">Повернути приклад</button>
 </form>
-<main class="res"><h2 id="head"></h2><p id="sub"></p><div class="two flt"><label>Пошук країни<input id="q" type="search"></label><label>Регіон<select id="reg"></select></label></div><ol id="rank"></ol><button type="button" id="more" style="margin-top:14px"></button></main>
+<main class="res"><h2 id="head"></h2><p id="sub"></p><div class="two flt"><label>Пошук країни<input id="q" type="search"></label><label>Регіон<select id="reg"></select></label></div><ol id="rank"></ol><button type="button" id="more" style="margin-top:14px"></button><p class="mut" style="margin-top:18px">Звідки цифри: попит і ціни<sup data-s="trade"></sup>, мито<sup data-s="duty"></sup>, надійність країн<sup data-s="wb"></sup>, закриті порти<sup data-s="port"></sup>, доставка й бали<sup data-s="own"></sup>.</p></main>
 </div>
 <section class="band det"><h2 id="mname"></h2><div id="warn"></div><div class="kpi" id="kpi"></div></section>
 <section class="band atk mk"><h2>Скільки обіцяти покупцю під час атак</h2><p class="big" id="av"></p>
-<div class="g"><div><h3>Три сценарії для цього ринку</h3><p class="mut" id="an"></p><div class="scroll" id="at"></div><div id="ag"></div></div>
+<div class="g"><div><h3>Три сценарії для цього ринку<sup data-s="port box que own"></sup></h3><p class="mut" id="an"></p><div class="scroll" id="at"></div><div id="ag"></div></div>
 <div><h3>Суперечка двох інвесторів</h3><p class="mut">Персонажі вигадані, цифри взято з вашого розрахунку.</p><div id="ai"></div></div>
-<div><h3>Умови вашого підприємства</h3><p class="mut">Це приклад, а не дані про вас. Замініть своїми, і розрахунок оновиться.</p><div class="two">
+<div><h3>Умови вашого підприємства</h3><p class="mut">Це приклад, а не дані про вас. Замініть своїми, і розрахунок оновиться. Із джерел узято доплату за контейнер<sup data-s="box"></sup>, черги<sup data-s="que"></sup> й ціну енергії<sup data-s="gen"></sup>; решта є припущеннями<sup data-s="own"></sup>. Для порівняння: у жовтні відключення забирали в середньому 7% робочого часу<sup data-s="ied"></sup>.</p><div class="two">
 <label>Робочих годин на добу<input id="wh" type="number" min="1" max="24" step="1" inputmode="decimal"></label>
 <label>З них без мережі<input id="wo" type="number" min="0" max="24" step="0.5" inputmode="decimal"></label>
 <label>Потужність від генератора, %<input id="wg" type="number" min="0" max="100" step="5" inputmode="decimal"></label>
@@ -94,17 +94,17 @@ dialog h2{font-size:clamp(26px,4vw,34px);outline:none}.pdt{display:flex;justify-
 <label>Доплата за контейнер в обхід, $<input id="wc" type="number" min="0" max="20000" step="100" inputmode="decimal"></label>
 <label>Воєнне страхування вантажу, %<input id="wi" type="number" min="0" max="20" step="0.1" inputmode="decimal"></label>
 </div></div>
-<div><h3>Що записати в контракт</h3><div id="ac2"></div></div></div></section>
+<div><h3>Що записати в контракт<sup data-s="fm eca"></sup></h3><div id="ac2"></div></div></div></section>
 <section class="band g">
-<div><h3>Попит і прогноз</h3><p class="mut" id="fnote"></p><svg id="ch" role="img" aria-label="Імпорт за роками та прогноз"></svg><details><summary>Дані таблицею</summary><div class="scroll" id="tbl"></div></details></div>
-<div><h3>Хто вже постачає</h3><p class="mut" id="cnote"></p><div id="comp"></div></div>
-<div><h3>Рентабельність одного кілограма</h3><p class="mut" id="pnote"></p><div id="wf"></div>
+<div><h3>Попит і прогноз<sup data-s="trade own"></sup></h3><p class="mut" id="fnote"></p><svg id="ch" role="img" aria-label="Імпорт за роками та прогноз"></svg><details><summary>Дані таблицею</summary><div class="scroll" id="tbl"></div></details></div>
+<div><h3>Хто вже постачає<sup data-s="trade"></sup></h3><p class="mut" id="cnote"></p><div id="comp"></div></div>
+<div><h3>Рентабельність одного кілограма<sup data-s="trade duty mep own"></sup></h3><p class="mut" id="pnote"></p><div id="wf"></div>
 <div class="two" style="margin-top:14px"><label>Мито, %<input id="tar" type="number" min="0" max="300" step="0.1" inputmode="decimal"></label><label>Доставка, $/кг<input id="log" type="number" min="0" step="0.01" inputmode="decimal"></label></div><small id="tnote"></small></div>
-<div><h3>Доставка: від найдешевшої до найдорожчої</h3><p class="mut" id="lnote"></p><div class="scroll" id="lt"></div></div>
-<div><h3>Мито, квота і ПДВ</h3><div id="tax"></div></div>
-<div><h3>Чи пустять товар</h3><div id="adm"></div></div>
-<div><h3>Право перевезення</h3><div id="law"></div></div>
-<div><h3>Ризики</h3><p class="mut">Довша смуга означає вищий ризик, від 0 до 100.</p><div id="risk"></div><h3 style="margin-top:26px">З чого складається бал</h3><div id="parts"></div></div>
+<div><h3>Доставка: від найдешевшої до найдорожчої<sup data-s="own"></sup></h3><p class="mut" id="lnote"></p><div class="scroll" id="lt"></div></div>
+<div><h3>Мито, квота і ПДВ<sup data-s="duty quota vat"></sup></h3><div id="tax"></div></div>
+<div><h3>Чи пустять товар<sup data-s="adm"></sup></h3><div id="adm"></div></div>
+<div><h3>Право перевезення<sup data-s="law"></sup></h3><div id="law"></div></div>
+<div><h3>Ризики<sup data-s="wb trade own"></sup></h3><p class="mut">Довша смуга означає вищий ризик, від 0 до 100.</p><div id="risk"></div><h3 style="margin-top:26px">З чого складається бал</h3><div id="parts"></div></div>
 </section>
 <section class="band det"><div class="rep"><h2>Звіт про вихід на ринок</h2><div id="rep"></div><button type="button" id="copy" style="margin-top:12px">Скопіювати звіт</button> <small id="cmsg" role="status"></small></div></section>
 <section class="band"><h3>Методика, джерела та обмеження</h3>
@@ -118,6 +118,24 @@ dialog h2{font-size:clamp(26px,4vw,34px);outline:none}.pdt{display:flex;justify-
 <p><b>Режим атак.</b> З липня 2026 року судна майже не заходять у порти Великої Одеси (<a href="https://lb.ua/economics/2026/12/19/788529_more_zamku_chi_zdatni_dunay.html">LB.ua, 19.12.2026</a>). Тому контейнер їде через Гданськ або Констанцу: доплата $2600 дорівнює <a href="https://bizagro.com.ua/maersk-pidvyshhyla-taryfy-na-kontejnerni-perevezennya-z-ukrayiny-do-4400/">тарифу Maersk із Києва до Гданська</a> з 1 грудня 2026 року, а морську частину взято такою, як з Одеси. Черги фур восени сягали <a href="https://autonews.net.ua/2026/10/12/vid-4-9-do-11-5-tysyachi-fur-za-dva-misyatsi-yak-cherga-na-kordoni-stala-najdovshoyu-z-serpnya/">понад 6 діб</a>, узято 3. Паливо для генератора: <a href="https://ukragro.net.ua/henerator-dlia-fermy-kvt-hod-na-dyzeli-koshtuie-25-35-hrn/">25–35 грн за кВт·год</a> проти 6,6–9,5 грн з мережі; курс НБУ на 24.12.2026: 44,99 грн/$. Для порівняння: у жовтні підприємства втратили через відключення <a href="https://borgexpert.com/news/cherez-vidkliuchennia-elektroenerhii-60-pidpryiemstv-ukrainy-tymchasovo-zupynialy-robotu-ied">в середньому 7% робочого часу</a>. Витрату електроенергії підібрано так, щоб з мережі вона становила близько 3% собівартості. Решта значень є припущеннями для прикладу. Сценарій «удвічі гірше» подвоює години без мережі, дні простою й затримки. У місяці 22 робочі дні. Безпечний обсяг розраховано на один такий місяць за повного запасу на початку. Він не перевищує того, на що вистачить виробництва, запасу й обігових коштів.</p>
 <p><b>Конвенції.</b> Учасники CMR, TIR, ATP: <a href="https://treaties.un.org/">реєстр договорів ООН</a>. Монреальська конвенція: перелік із Вікіпедії.</p>
 <p>Прогноз орієнтовний: лише шість річних точок. Це тестова версія, а не юридична чи фінансова порада.</p></section>
+<section class="band" id="src"><h2>Звідки інформація</h2><p style="margin-top:14px">Маленький номер біля заголовка веде до джерела в цьому списку.</p><ol>
+<li id="s-trade"><b>Торгівля, ціни, частки країн.</b> <a href="https://comtradeplus.un.org/">UN Comtrade</a>, 2020–2025; конкуренти за 2024 рік.</li>
+<li id="s-duty"><b>Мито.</b> <a href="https://wits.worldbank.org/">WITS / UNCTAD TRAINS</a>, здебільшого 2020–2022; Індія, олія: <a href="https://globoilindia.com/intelligence/india-edible-oil-import-duty-cut-11-percent-september-2026">GLOBOIL</a>, вересень 2026.</li>
+<li id="s-quota"><b>Квоти ЄС.</b> <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2199/oj">Регламент (ЄС) 2025/2199</a>.</li>
+<li id="s-adm"><b>Допуск меду й горіхів до Канади.</b> <a href="https://airs-sari.inspection.gc.ca/airs_external/english/decisions-eng.aspx">CFIA AIRS</a>, перевірено 24.12.2026. Допуск до інших країн не перевірено.</li>
+<li id="s-vat"><b>ПДВ.</b> <a href="https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates">PwC</a>, <a href="https://taxfoundation.org/data/all/eu/value-added-tax-vat-rates-europe/">Tax Foundation</a>, <a href="https://trykintsugi.com/vat-rates">Kintsugi</a>.</li>
+<li id="s-mep"><b>Мінімальні експортні ціни.</b> <a href="https://minagro.gov.ua/storage/app/uploads/public/6b1/aa9/75b/6b1aa975b1432386937366.pdf">Наказ Мінагрополітики № 286 від 10.12.2026</a>.</li>
+<li id="s-wb"><b>Надійність країн.</b> Світовий банк: <a href="https://www.worldbank.org/en/publication/worldwide-governance-indicators">верховенство права (WGI)</a> і <a href="https://lpi.worldbank.org/">якість логістики (LPI)</a>.</li>
+<li id="s-law"><b>Конвенції про перевезення.</b> <a href="https://treaties.un.org/">Реєстр договорів ООН</a>; Монреальська конвенція: перелік із Вікіпедії.</li>
+<li id="s-port"><b>Порти Одеси.</b> <a href="https://lb.ua/economics/2026/12/19/788529_more_zamku_chi_zdatni_dunay.html">LB.ua</a>, 19.12.2026.</li>
+<li id="s-box"><b>Доплата за контейнер.</b> Тарифи Maersk з 01.12.2026, <a href="https://bizagro.com.ua/maersk-pidvyshhyla-taryfy-na-kontejnerni-perevezennya-z-ukrayiny-do-4400/">BizAgro</a>.</li>
+<li id="s-que"><b>Черги фур.</b> Дані АМЕУ на 05.10.2026, <a href="https://autonews.net.ua/2026/10/12/vid-4-9-do-11-5-tysyachi-fur-za-dva-misyatsi-yak-cherga-na-kordoni-stala-najdovshoyu-z-serpnya/">AutoNews</a>.</li>
+<li id="s-gen"><b>Енергія з генератора.</b> <a href="https://ukragro.net.ua/henerator-dlia-fermy-kvt-hod-na-dyzeli-koshtuie-25-35-hrn/">UkrAgro</a>, ціна дизелю на 23.09.2026; курс <a href="https://bank.gov.ua/ua/markets/exchangerates">НБУ</a> на 24.12.2026.</li>
+<li id="s-ied"><b>Втрати робочого часу.</b> Опитування ІЕД за жовтень 2026, <a href="https://borgexpert.com/news/cherez-vidkliuchennia-elektroenerhii-60-pidpryiemstv-ukrainy-tymchasovo-zupynialy-robotu-ied">BorgExpert</a>.</li>
+<li id="s-eca"><b>Державна підтримка страхування.</b> <a href="https://pk.eca.gov.ua/">Експортно-кредитне агентство</a>; ліміт: <a href="https://news.dtkt.ua/society/economics/114902-kompensaciia-zbitkiv-vid-viini-teper-za-onovlenimi-pravilami-zmini-do-postanovi-kmu-1541-diiut-z-22-veresnia">«Дебет-Кредит»</a>, вересень 2026.</li>
+<li id="s-fm"><b>Форс-мажор.</b> Позиція Верховного Суду, <a href="https://sud.ua/uk/news/sudebnaya-praktika/364251-opozdanie-s-sertifikatom-torgovo-promyshlennoy-palaty-ne-yavlyaetsya-osnovaniem-dlya-otkaza-v-fors-mazhore-kkhs-vs">«Судово-юридична газета»</a>.</li>
+<li id="s-own"><b>Власні розрахунки й припущення.</b> Вартість і строки доставки, прогноз, бали, приклади значень підприємства, затримка контейнера й відсоток страхування. Це не дані перевізників чи страховиків.</li>
+</ol></section>
 <div id="tip"></div>
 <dialog id="pd" aria-labelledby="pdh"><div class="pdt"><h2 id="pdh" tabindex="-1">Який товар ви експортуєте?</h2><button type="button" id="pdx" aria-label="Закрити вікно">×</button></div>
 <label>Назва або код УКТЗЕД<input id="pq" type="search" autocomplete="off" placeholder="Наприклад, мед або 0409"></label>
@@ -332,7 +350,8 @@ for(const k of['tar','log'])$(k).oninput=e=>{const v=parseFloat(e.target.value);
 $('rank').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=b.dataset.i;render();$('rank').querySelector(`[data-i="${S.sel}"]`).focus()}};
 $('more').onclick=()=>{S.all=!S.all;render()};
 $('reset').onclick=()=>{S=ex(S.prod);fill();render()};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Ukraine Export Navigator\n'+$('rep').innerText);$('cmsg').textContent='Скопійовано'}catch{$('cmsg').textContent='Не вдалося скопіювати: виділіть текст вручну'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('Ukraine Export Navigator\n'+$('rep').innerText+'\n\nДжерела\n'+SL.map((l,i)=>`${i+1}. ${l.innerText} ${[...l.querySelectorAll('a')].map(a=>a.href).join(' ')}`).join('\n'));$('cmsg').textContent='Скопійовано'}catch{$('cmsg').textContent='Не вдалося скопіювати: виділіть текст вручну'}};
+const SL=[...document.querySelectorAll('#src li')];for(const q of document.querySelectorAll('sup[data-s]'))q.innerHTML=q.dataset.s.split(' ').map(k=>{const i=SL.findIndex(l=>l.id==='s-'+k),t=SL[i].querySelector('b').textContent;return `<a href="#s-${k}" title="${t}" aria-label="Джерело ${i+1}: ${t}">${i+1}</a>`}).join('');
 const ro=new ResizeObserver(draw);ro.observe($('ch'));
 window.UEN={calc,ex,PR,cost,ship,duty,eff,get S(){return S}};
 const hot=window.claude?.hot;hot?.ready?hot.ready(start):start(hot?.data);
