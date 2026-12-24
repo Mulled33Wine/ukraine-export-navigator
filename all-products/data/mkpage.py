@@ -7,6 +7,7 @@ def R(a,b,c=1):
 def cut(a,b,new):
     global s
     i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
+ATK=s[s.index('<p><b>Режим атак.</b>'):];ATK=ATK[:ATK.index('</p>')].replace('Черги фур восени','Для суховантажів через Дунай доплата $78/т є оцінкою: приблизно на стільки (з 11 до 7,5 грн/кг) упала ціна пшениці в порту, про яку там само розповіла фермерка. Судна на Дунаї чекали в середині грудня <a href="https://commodity-board.com/corn-prices-steady-in-black-sea-as-danube-vessel-queues-lengthen">30–45 днів</a>, узято 30. Черги фур восени')+'</p>'
 R('<title>Ukraine Export Navigator</title>','<title>Ukraine Export Navigator: усі товари</title>')
 cut('<meta name="claude:search"','<meta name="viewport"','<meta name="claude:search" content="Ukraine Export Navigator, all products: an export market selection tool in Ukrainian. A window with suggestions opens first: search 972 four-digit HS product groups exported from Ukraine by name, code or category, see export bans, licences, duties and minimum prices with sources, then rank up to 220 markets by demand, tariff, VAT, EU quota, delivery cost and margin. White page with deep teal input panel, bar charts and a full product status table. Also: UKTZED export status, landed cost calculator.">\n')
 R('</style>','''.st{display:inline-block;padding:2px 8px;border:1px solid currentColor;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap}.st.ban,.st.no{color:var(--acc)}.st.ok,.st.part,.st.res{color:var(--teal)}.st.nv{color:var(--mut)}
@@ -19,6 +20,8 @@ R('min="1" step="1" inputmode="numeric"></label>\n<label>Бюджет','min="0.0
 R('<label>Орієнтир ціни<select','<label>Вантаж у фурі чи контейнері, т<input id="load" type="number" min="0.05" max="30" step="any" inputmode="decimal"></label>\n<label>Орієнтир ціни<select')
 R('<section class="band det"><h2 id="mname">','''<section class="band"><h2 id="pname"></h2><p id="pst" style="margin-top:14px"></p><div class="g"><div><h3>Правила вивезення з України</h3><div id="prul"></div></div><div><h3>Що входить до групи</h3><p class="mut" id="pexp"></p><div id="ph6"></div></div></div></section>
 <section class="band det"><h2 id="mname">''')
+R('<label>Воєнне страхування вантажу, %','<label>Доплата за суховантаж через Дунай, $/т<input id="wb" type="number" min="0" max="1000" step="1" inputmode="decimal"></label>\n<label>Затримка на Дунаї, днів<input id="wz" type="number" min="0" max="180" step="1" inputmode="numeric"></label>\n<label>Воєнне страхування вантажу, %')
+R("wc:2600,wi:1}","wc:2600,wb:78,wz:30,wi:1}")
 R('step="0.01" inputmode="decimal"></label></div><small id="tnote">','step="any" inputmode="decimal"></label></div><small id="tnote">')
 cut('<section class="band"><h3>Методика','<div id="tip">','''<section class="band"><h2>Усі товари</h2><p id="covp" style="margin-top:14px"></p><div class="fl"><label>Назва або код<input id="aq" type="search"></label><label>Статус вивезення<select id="as"></select></label><label>Розділ УКТЗЕД<select id="ac"></select></label></div><div class="scroll" id="all"></div><button type="button" id="am" style="margin-top:14px"></button></section>
 <section class="band det"><h3>Що перевірено, а що ні</h3><div id="cov"></div>
@@ -28,7 +31,8 @@ cut('<section class="band"><h3>Методика','<div id="tip">','''<section cl
 <p><b>Ціна.</b> Орієнтир: фактична ціна українських поставок на цей ринок (медіана трьох останніх років) плюс базова доставка. Де таких поставок немає, береться середня ціна імпорту зі знижкою, типовою для українського товару, і 8% на доставку. Ці 8% є припущенням. Мито в цю ціну не входить: його додано, щоб показати ціну для покупця, і так само віднято з виручки. Тому звичайне мито вашу виручку не зменшує, а мито, вище за звичайне, зменшує. Нижче мито виручку не збільшує. Для ринків без українських поставок вважається, що конкуренти платять таке саме базове мито. Якщо в них є пільга, прогноз надто оптимістичний. Чотиризначна група змішує різні товари, тому замініть ціну своєю.</p>
 <p><b>Мито.</b> <a href="https://wits.worldbank.org/">WITS / UNCTAD TRAINS</a>, рік указано біля ставки. Для групи це середнє, зважене за українським експортом. Новіші ставки враховано для США (Section 232), Індії (олія), Китаю (квоти на пшеницю й кукурудзу) і Швейцарії (промислові товари).</p>
 <p><b>ПДВ.</b> Стандартні ставки: <a href="https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates">PwC</a>. Знижені: <a href="https://taxfoundation.org/data/all/eu/value-added-tax-vat-rates-europe/">Tax Foundation</a> і <a href="https://trykintsugi.com/vat-rates">Kintsugi</a>.</p>
-<p><b>Доставка.</b> Це модель, а не тарифи перевізників: фура $1,3–2,6 за км, контейнер за відстанню, для сипких і наливних вантажів від 3 000 т на рік також судно. Воєнне страхування не враховано.</p>
+<p><b>Доставка.</b> Це модель, а не тарифи перевізників: фура $1,3–2,6 за км, контейнер за відстанню, для сипких і наливних вантажів від 3 000 т на рік також судно. Воєнне страхування враховано лише в режимі атак.</p>
+'''+ATK+'''
 <p><b>Конвенції.</b> Учасники CMR, TIR, ATP: <a href="https://treaties.un.org/">реєстр договорів ООН</a>. Монреальська конвенція: перелік із Вікіпедії.</p>
 <p>Прогноз орієнтовний: лише шість річних точок. Це тестова версія, а не юридична чи фінансова порада.</p></section>
 ''')
@@ -49,12 +53,13 @@ const rul=(p,i)=>[...(EU.has(i)?G.r[p].e:[]),...(G.r[p].d[i]||[])],adm=(p,i)=>{c
 ''')
 R('const FOOD=new Set(["0409","151219","080232","0811","1806","1905","1902","200979","1101"]);','const isFood=p=>/^(02|03|04|07|08|09|10|11|15|16|17|18|19|20|21)/.test(p);')
 cut('// Наказ №286','const SAN=','const MEP=Object.fromEntries(Object.entries(G.mep).map(([k,v])=>[k,{DAP:v[0],CIF:v[1],DDP:v[2]}]));\n')
-cut('function ship(','const W={','''function ship(i,s,sc){const p=s.prod,M=X.m[i],k=M.k||8000,road=(M.r==="ECS"||EU.has(i))&&!SEA.has(i),z=COLD.has(p)?1.35:1,D=road?k*(RF[i]||1.3):Math.max(2500,k*1.6);
+cut('function ship(','// режим атак','''function ship(i,s,sc){const p=s.prod,M=X.m[i],k=M.k||8000,road=(M.r==="ECS"||EU.has(i))&&!SEA.has(i),z=COLD.has(p)?1.35:1,D=road?k*(RF[i]||1.3):Math.max(2500,k*1.6);
  const a=road?150+1.3*D:1600+.12*D,b=road?600+2.6*D:4700+.38*D,mid=(x,y)=>sc==="min"?x:sc==="max"?y:(x+y)/2,c=mid(a,b)*z,d=road?[D/700+1,D/450+5]:[D/800+10,D/450+25];
  const o={mode:road?'road':'box',road,D,c,kg:c/s.load/1000,days:mid(d[0],d[1])};
- if(BULK.has(p)&&s.cap>=3000){const S=Math.max(2500,k*1.6),t=mid(40+.0025*S,85+.006*S);if(t/1000<o.kg)return{mode:'bulk',road:false,D:S,c:t,kg:t/1000,days:mid(S/600+12,S/400+30)}}
+ if(BULK.has(p)&&(s.cap0||s.cap)>=3000){const S=Math.max(2500,k*1.6),t=mid(40+.0025*S,85+.006*S);if(t/1000<o.kg)return{mode:'bulk',road:false,D:S,c:t,kg:t/1000,days:mid(S/600+12,S/400+30)}}
  return o}
-function duty(i,p,e,sc){ // [ставка, пояснення, надійність, мито в часи орієнтовної ціни, якщо інше]
+''')
+cut('function duty(','const W={','''function duty(i,p,e,sc){ // [ставка, пояснення, надійність, мито в часи орієнтовної ціни, якщо інше]
  const t=e[5],m=t?t[0]:null,hid=t&&t[4],y=t?t[3]:0,rg=t&&t[2]>t[1]?`; у групі від ${n(t[1],1)} до ${n(t[2],1)}%`:'',max=sc==='max';
  if(i==='GB')return[0,'Велика Британія скасувала мито й тарифні квоти для України',true];
  const o=G.ov[i]?.[p];if(o)return[max?o[2]:sc==='min'?o[1]:o[0],o[3],o[4]];
@@ -73,17 +78,17 @@ function duty(i,p,e,sc){ // [ставка, пояснення, надійніс�
  return[sc==='min'?0:max?25:10,'ставки для цієї країни в зібраних даних WITS немає; це припущення',false]}
 ''')
 cut('const ex=p=>','function fc(v)','''const pr=x=>{const a=Math.abs(x);return n(x,a===0||a>=1e3?0:a>=1?2:a>=.1?3:4)},s2=x=>+x.toPrecision(2);
-const ex=p=>{const a=PR[p].p0||med(Object.values(DB[p]||{}).map(e=>e[1]).filter(Boolean).concat(0).sort((x,y)=>y-x).slice(0,40))||1;return{prod:p,cost:+(a*.75).toPrecision(3),cap:s2(6e5/a/1000),load:ldOf(p),bud:60000,fix:15000,pos:100,base:'ua',days:60,goal:'bal',sc:'base',inc:'DAP',reg:'',ov:{},sel:null,all:false}};
+const ex=p=>{const a=PR[p].p0||med(Object.values(DB[p]||{}).map(e=>e[1]).filter(Boolean).concat(0).sort((x,y)=>y-x).slice(0,40))||1;return{prod:p,cost:+(a*.75).toPrecision(3),cap:s2(6e5/a/1000),load:ldOf(p),bud:60000,fix:15000,pos:100,base:'ua',days:60,goal:'bal',sc:'base',inc:'DAP',reg:'',ov:{},sel:null,all:false,atk:'on',...WK,wk:kw(a*.75)}};
 const xdOf=(p,i)=>{const x=G.xd[p];return x?(EU.has(i)||i==='GB'?x[1]:x[0]):0};
 let S,find='';
 ''')
 cut('function cost(r,s,sc)','function calc(s)','''function cost(r,s,sc){ // гроші на кілограм для одного сценарію
- const o=s.ov[s.prod+r.i]||{},L=ship(r.i,s,sc),T=duty(r.i,s.prod,r.e,sc),tar=o.tar??T[0],log=o.log??L.kg,q={L,T,tar,log};
+ const o=s.ov[s.prod+r.i]||{},L=rt(ship(r.i,s,sc),s),T=duty(r.i,s.prod,r.e,sc),tar=o.tar??T[0],log=o.log??L.kg,q={L,T,tar,log};
  // орієнтир ціни не містить мита: додаємо звичайне мито; нижче мито не підвищує вашу виручку
  q.sell=(r.p+r.fr)*(1+Math.min(r.t0,tar)/100)*s.pos/100;q.con=s.inc==='DDP'?q.sell:q.sell/(1+tar/100);
  const inc=s.inc==='DDP'?'DDP':L.road?'DAP':'CIF',f=MEP[s.prod]?.[inc];q.f0=f;q.inc=inc;
  if(f&&q.con<f){q.up=q.con;q.con=f;q.sell=s.inc==='DDP'?f:f*(1+tar/100)}
- q.duty=q.sell-q.sell/(1+tar/100);q.net=q.sell-q.duty;q.xd=Math.max(0,q.net-log)*xdOf(s.prod,r.i)/100;q.unit=q.net-log-q.xd-s.cost;q.mar=q.unit/q.net;return q}
+ q.duty=q.sell-q.sell/(1+tar/100);q.net=q.sell-q.duty;q.xd=Math.max(0,q.net-log)*xdOf(s.prod,r.i)/100;q.ins=s.z?q.net*s.wi/100:0;q.unit=q.net-log-q.xd-q.ins-s.cost;q.mar=q.unit/q.net;return q}
 ''')
 cut(' const D=X.d[s.prod],rows=[];','  const li=r.f.yi',''' const D=DB[s.prod]||{},rows=[];
  for(const i in D){const e=D[i];if(!(e[1]>0))continue;rows.push({i,e,M:X.m[i],raw:e[1],uap:e[4]>0?e[4]:null,big:Math.max(...e[0])>=1000})}
@@ -96,7 +101,7 @@ cut(' const D=X.d[s.prod],rows=[];','  const li=r.f.yi',''' const D=DB[s.prod]||
   r.dear=r.up!=null&&r.con>r.raw*1.08*1.1;
 ''')
 R("const li=r.f.yi,wl=(e.w[li]>0?e.w[li]:e.v[li]/r.raw)*1000","const li=r.f.yi,wl=(e[2]>0?e[2]:e[0][li]/r.raw)*1000")
-R("(s.cost+r.log+(s.inc","(s.cost+r.log+r.xd+(s.inc")
+R("(s.cost+r.log+r.ins+(s.inc","(s.cost+r.log+r.xd+r.ins+(s.inc")
 R("r.ua=e.u?e.u[li]/e.v[li]:0;","r.ua=e[0][5]?Math.min(1,e[3][2]/e[0][5]):0;")
 R("cl(r.log/r.sell/.3)","cl(r.log/r.net/.3)")
 R("r.cap=r.unit<=0?35:SAN","r.cap=PR[s.prod].st==='ban'?5:r.ad==='ban'||r.ad==='no'?10:r.unit<=0?35:r.ad==='dbt'?40:SAN")
@@ -107,7 +112,7 @@ R("k==0?'start':k==N","k==N")
 cut("function render(){"," const F=R.filter(",'''function render(){
  const P=PR[S.prod];prod();
  if(!DB[S.prod]){$('head').textContent='Завантажую дані ринків…';return}
- R=calc(S);for(const q of document.querySelectorAll('.mk'))q.hidden=!R.length;if(!R.length){cur=null;$('head').textContent='Для цього товару немає даних про ринки';$('sub').textContent=S.prod==='2716'?'Для електроенергії світова база торгівлі не має даних про вагу, тому ціну за кілограм порахувати не можна. Правила вивезення наведено нижче.':'У зібраних даних торгівлі цієї групи немає. Правила вивезення наведено нижче.';$('rank').innerHTML='';$('more').hidden=true;return}
+ Z=S.atk==='on'?eff(S,1):S;R=calc(Z);for(const q of document.querySelectorAll('.mk'))q.hidden=!R.length;if(!R.length){cur=null;$('head').textContent='Для цього товару немає даних про ринки';$('sub').textContent=S.prod==='2716'?'Для електроенергії світова база торгівлі не має даних про вагу, тому ціну за кілограм порахувати не можна. Правила вивезення наведено нижче.':'У зібраних даних торгівлі цієї групи немає. Правила вивезення наведено нижче.';$('rank').innerHTML='';$('more').hidden=true;return}
  cur=R.find(r=>r.i===S.sel)||R[0];const b=R[0],okk=r=>r.unit>0&&r.cap===100,good=R.filter(okk).length;
  $('head').textContent=P.st==='ban'?'Експорт цього товару заборонено':b.unit>0?`Перший ринок для перевірки: ${nm(b.i)}`:'За цих умов жоден ринок не прибутковий';
  $('sub').textContent=P.st==='ban'?'Нижче показано лише попит. Причину й джерело дивіться в правилах вивезення.':b.unit>0?`${P.n}: ${good} з ${R.length} ринків прибуткові за моделлю й без виявлених бар’єрів. Це не означає, що товар допущено: статус допуску вказано під назвою країни. Зірочка (*) означає, що ставка мита припущена або неточна.`:'Спробуйте знизити собівартість або підвищити ціну.';
@@ -125,12 +130,12 @@ cut(" $('tbl').innerHTML="," $('pnote').textContent=",''' const e=r.e;$('tbl').i
 ''')
 cut(" $('pnote').textContent="," $('wf').innerHTML=",''' $('pnote').textContent=`${CIF.has(S.prod)?'З доставкою':'Без доставки'}: середня ціна імпорту $${pr(r.raw)}/кг, ${r.uap?`українські поставки $${pr(r.uap)}/кг`:'помітних українських поставок немає'}. Для покупця ваш товар із доставкою й митом коштує $${pr(r.sell)}/кг.`+(!r.uap&&S.base==='ua'&&r.disc<1?` Застосовано типову для українського товару знижку ${pc(1-r.disc)}.`:'')+(r.odd?' Ціна тут дуже відрізняється від інших ринків або від середньої ціни експорту з України. Можливо, це інший товар тієї самої групи, тому надто високу ціну обмежено.':'');
 ''')
-R("['Доставка',-r.log],['Собівартість',-S.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,S.cost)*100,(q[1]<0?'−':'')+'$'+n(Math.abs(q[1]),2)))","['Доставка',-r.log],...(r.xd?[['Вивізне мито '+xdOf(S.prod,r.i)+'%',-r.xd]]:[]),['Собівартість',-S.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,S.cost)*100,(q[1]<0?'−':'')+'$'+pr(Math.abs(q[1]))))")
+R("['Собівартість',-Z.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,Z.cost)*100,(q[1]<0?'−':'')+'$'+n(Math.abs(q[1]),2)))","...(r.xd?[['Вивізне мито '+xdOf(S.prod,r.i)+'%',-r.xd]]:[]),['Собівартість',-Z.cost]].map(q=>row(q[0],Math.abs(q[1])/Math.max(r.sell,Z.cost)*100,(q[1]<0?'−':'')+'$'+pr(Math.abs(q[1]))))")
 R("(r.unit<0?'−':'')+'$'+n(Math.abs(r.unit),2),'ua');","(r.unit<0?'−':'')+'$'+pr(Math.abs(r.unit)),'ua');")
 R("$(k).value=Math.round(r[k]*100)/100","$(k).value=+r[k].toPrecision(3)")
 R("Впишіть ставку митного брокера або перевізника, і рейтинг перерахується.","Впишіть ставку митного брокера або перевізника, і рейтинг перерахується. Мито, вище за звичайне, зменшує ваш прибуток; нижче його не збільшує.")
 R("const alt=R.filter(q=>q!==r&&q.unit>0)","const alt=R.filter(q=>q!==r&&okk(q))")
-R("const be=(S.cost+r.log)*(1+r.tar/100)","const be=(S.cost/(1-xdOf(S.prod,r.i)/100)+r.log)*(1+r.tar/100)")
+R("const be=(Z.cost+r.log)/","const be=(Z.cost/(1-xdOf(S.prod,r.i)/100)+r.log)/")
 R("${PR[S.prod][0]} (HS ${S.prod})","${P.n} (HS ${S.prod})")
 R("<h3>Висновок</h3><p>${r.unit<=0","<p>Вивезення з України: ${SN[P.st].toLowerCase()}. Імпорт у країну: ${AS[r.ad]}.</p><h3>Висновок</h3><p>${P.st==='ban'?'Експорт цього товару з України зараз заборонено.':r.ad==='ban'||r.ad==='no'?'Країна не допускає цей товар з України, тож розрахунок має лише довідкове значення.':r.unit<=0")
 R("'Ринок підходить для пріоритетної перевірки: шукайте перших покупців.'","'За цифрами ринок підходить для пріоритетної перевірки: підтвердьте допуск і шукайте перших покупців.'")
@@ -147,7 +152,7 @@ cut(" const w=[];if(SAN"," $('warn').innerHTML",''' const w=[];const P=PR[S.prod
  if(r.up!=null)w.push(`За ціною $${pr(r.up)}/кг експорт заборонено: контракт був би нижчим за мінімальну експортну ціну $${pr(r.f0)}/кг (${r.inc}, грудень 2026). У розрахунку ціну піднято до дозволеної.`+(r.dear?' Це дорожче за середній імпорт на ринку, тож продати буде важко.':''));
 ''')
 R("un=r.L.road?'фуру':'контейнер'","un={road:'фуру',box:'контейнер',bulk:'тонну'}[r.L.mode]")
-R("(r.L.road?'Фура, приблизно ':'Фура до порту і морський контейнер, приблизно ')","({road:'Фура, приблизно ',box:'Фура до порту і морський контейнер, приблизно ',bulk:'Доставка до порту і балкер або танкер, приблизно '}[r.L.mode])")
+R("(r.L.road?'Фура, приблизно ':Z.z?","(r.L.road?'Фура, приблизно ':r.L.mode==='bulk'?(Z.z?'Доставка до Дунаю і балкер або танкер, приблизно ':'Доставка до порту і балкер або танкер, приблизно '):Z.z?")
 R("<td>${n(q.L.c)}</td><td>${n(q.L.kg,2)}</td>","<td>${n(q.L.c)}</td><td>${pr(q.L.kg)}</td>")
 R("+n(Math.abs(q.unit),2)}</td></tr>`","+pr(Math.abs(q.unit))}</td></tr>`")
 R("$ за ${un}","$ за ${un}")
@@ -172,10 +177,10 @@ cut("function start(d){","$('reg').innerHTML=",'''window.UEN_D=(c,o)=>{Object.as
 const LC={},LP={};
 function load(c){return LP[c]??=new Promise((ok,no)=>{LC[c]=ok;const e=document.createElement('script');e.src=`d/${c}.js`;e.onerror=()=>{delete LP[c];no()};document.head.append(e)})}
 async function pick(p,o,go){
- S=o?{...ex(p),...o,prod:p}:{...ex(p),...(S?{goal:S.goal,inc:S.inc,sc:S.sc,base:S.base,bud:S.bud,fix:S.fix,days:S.days}:{})};fill();render();
+ S=o?{...ex(p),...o,prod:p}:{...ex(p),...(S?{goal:S.goal,inc:S.inc,sc:S.sc,base:S.base,bud:S.bud,fix:S.fix,days:S.days,atk:S.atk,...Object.fromEntries(Object.keys(WK).filter(k=>k!=='wk').map(k=>[k,S[k]]))}:{})};fill();render();
  if(go)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  try{await load(p.slice(0,2))}catch{if(S.prod===p)$('head').textContent='Не вдалося завантажити дані. Оберіть товар ще раз.';return}
- if(S.prod!==p)return;if(!PR[p].p0&&!o){const q=ex(p);S.cost=q.cost;S.cap=q.cap;fill()}render()}
+ if(S.prod!==p)return;if(!PR[p].p0&&!o){const q=ex(p);S.cost=q.cost;S.cap=q.cap;S.wk=q.wk;fill()}render()}
 function prod(){const P=PR[S.prod],p=S.prod;$('pname').textContent=`${P.n}, код ${p}`;
  $('pst').innerHTML=`<span class="st ${P.st}">${SN[P.st]}</span> ${{ban:'Діє нульова експортна квота.',res:'Експорт можливий, якщо виконати умови нижче.',nv:'Заборон у прочитаних переліках немає, але частину правил не перевірено.',ok:'У прочитаних переліках квот, ліцензій, вивізних мит і мінімальних цін цієї групи немає. Це не дозвіл: свій десятизначний код підтвердьте в митного брокера.'}[P.st]}`;
  $('prul').innerHTML='<ul>'+P.r.map(x=>`<li>${x[1]}${srcs(x[2])}</li>`).join('')+`<li><b>З 1 січня 2027 року.</b> Чинна постанова діє до 31.12.2026. Станом на 24.12.2026 ухваленої постанови на 2027 рік не знайдено, лише проєкт від 15.12.2026. За ним невикористані ліцензії 2026 року діяли б до 01.03.2027. Перед відвантаженням перевірте ухвалений текст.${srcs(['k1795','d27'])}</li></ul>`;
@@ -208,7 +213,8 @@ $('ac').innerHTML='<option value="">Усі розділи</option>'+[...new Set(
 for(const k of['aq','as','ac'])$(k).oninput=()=>{am=20;atab()};
 $('am').onclick=()=>{am+=50;atab()};$('all').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.p,null,true)};atab();
 ''')
-R("window.UEN={calc,ex,PR,cost,ship,duty};","window.UEN={calc,ex,PR,cost,ship,duty,load,DB,adm};")
+R("window.UEN={calc,ex,PR,cost,ship,duty,","window.UEN={calc,ex,PR,load,DB,adm,cost,ship,duty,")
+R("t=v=>n(v/1000,v<1e4?v<1e3?2:1:0)+' т',p=x=>(x<0?'−':'')+'$'+n(Math.abs(x),Math.abs(x)<1?3:2)","t=tn,p=x=>(x<0?'−':'')+'$'+pr(Math.abs(x))")
 R("const s=$('ch'),w=","const s=$('ch');if(!r0())return;const w=")
 R("function draw(){","const r0=()=>cur&&S&&DB[S.prod];\nfunction draw(){")
 R('<div class="two flt">','<div class="two flt mk">')
